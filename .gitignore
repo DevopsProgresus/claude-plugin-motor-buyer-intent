@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+trabajo/
+_unidad-activa.json
+_publicar.json

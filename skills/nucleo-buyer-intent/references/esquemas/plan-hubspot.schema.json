@@ -1,0 +1,106 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "plan-hubspot",
+  "description": "Plan de objetos de HubSpot. Cada paso cita la documentacion oficial y nada se crea sin aprobacion.",
+  "type": "object",
+  "properties": {
+    "cliente": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,40}$"
+    },
+    "generado": {
+      "type": "string",
+      "minLength": 10
+    },
+    "campana": {
+      "type": "object",
+      "properties": {
+        "nombre": {
+          "type": "string"
+        },
+        "id_hubspot": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "nombre"
+      ]
+    },
+    "objetos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tipo": {
+            "enum": [
+              "campana",
+              "correo_marketing",
+              "plantilla_correo_ventas",
+              "secuencia",
+              "flujo",
+              "url_seguimiento",
+              "enlace_reuniones",
+              "vista_buyer_intent",
+              "exclusion"
+            ]
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "estado": {
+            "enum": [
+              "propuesto",
+              "aprobado",
+              "creado",
+              "verificado",
+              "bloqueado"
+            ]
+          },
+          "via": {
+            "enum": [
+              "herramienta_hubspot",
+              "api",
+              "pantalla"
+            ]
+          },
+          "fuente_doc_url": {
+            "type": "string"
+          },
+          "aprobado_por": {
+            "type": "string"
+          },
+          "id_hubspot": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nota": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tipo",
+          "nombre",
+          "estado",
+          "via"
+        ]
+      }
+    },
+    "no_verificado": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "cliente",
+    "generado",
+    "campana",
+    "objetos"
+  ]
+}

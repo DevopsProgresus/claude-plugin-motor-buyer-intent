@@ -1,0 +1,125 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "informe-ciclo",
+  "description": "Informe del ciclo. Los pendientes llevan el titulo completo de lo que se pide aprobar, nunca un codigo.",
+  "type": "object",
+  "properties": {
+    "cliente": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,40}$"
+    },
+    "tipo": {
+      "enum": [
+        "viernes",
+        "cierre_semana_4",
+        "mensual",
+        "trimestral"
+      ]
+    },
+    "periodo": {
+      "type": "object",
+      "properties": {
+        "desde": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "hasta": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      },
+      "required": [
+        "desde",
+        "hasta"
+      ]
+    },
+    "indicadores": {
+      "type": "object",
+      "properties": {
+        "cuentas_leidas": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cuentas_validas": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "errores_de_triaje": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dias_promedio_al_primer_toque": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "respuestas_positivas": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reuniones": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "oportunidades": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bajas_y_quejas": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "cuentas_leidas",
+        "cuentas_validas",
+        "errores_de_triaje",
+        "respuestas_positivas",
+        "reuniones",
+        "oportunidades",
+        "bajas_y_quejas"
+      ]
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "oportunidades_mes_objetivo": {
+          "type": "string"
+        },
+        "recalibrada": {
+          "type": "boolean"
+        }
+      }
+    },
+    "pendientes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "titulo_completo": {
+            "type": "string"
+          },
+          "responsable": {
+            "type": "string"
+          },
+          "decision_pedida": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "titulo_completo",
+          "responsable",
+          "decision_pedida"
+        ]
+      }
+    }
+  },
+  "required": [
+    "cliente",
+    "tipo",
+    "periodo",
+    "indicadores",
+    "pendientes"
+  ]
+}

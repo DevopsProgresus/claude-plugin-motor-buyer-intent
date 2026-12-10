@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "contactos",
+  "description": "Datos de personas. Solo en la carpeta privada, nunca se publican ni se copian a la bitacora. Quien pidio no ser contactado queda con no_contactar verdadero.",
+  "type": "object",
+  "properties": {
+    "cliente": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,40}$"
+    },
+    "cuenta_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,40}$"
+    },
+    "contactos": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "cargo": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "fuente": {
+            "enum": [
+              "hubspot",
+              "publica"
+            ]
+          },
+          "fuente_url": {
+            "type": "string"
+          },
+          "canal": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "correo",
+                "linkedin_manual",
+                "llamada"
+              ]
+            }
+          },
+          "no_contactar": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "cargo",
+          "fuente",
+          "no_contactar"
+        ]
+      }
+    }
+  },
+  "required": [
+    "cliente",
+    "cuenta_id",
+    "contactos"
+  ]
+}

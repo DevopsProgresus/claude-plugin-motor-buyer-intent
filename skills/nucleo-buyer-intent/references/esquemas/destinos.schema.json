@@ -1,0 +1,189 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "destinos",
+  "description": "Donde vive cada carpeta de la unidad compartida de Drive. Es el unico lugar donde se declara. Lo lee espacio.py.",
+  "type": "object",
+  "properties": {
+    "cliente": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,40}$"
+    },
+    "unidad_compartida_drive": {
+      "type": "string"
+    },
+    "unidad": {
+      "type": "object",
+      "properties": {
+        "nombre": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "nombre",
+        "id"
+      ]
+    },
+    "carpetas": {
+      "type": "object",
+      "properties": {
+        "00-sistema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 3
+            },
+            "nombre": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        "01-listas-semana": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 3
+            },
+            "nombre": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        "02-fichas": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 3
+            },
+            "nombre": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        "03-toques": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 3
+            },
+            "nombre": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        "04-plan-hubspot": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 3
+            },
+            "nombre": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        "05-informes": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 3
+            },
+            "nombre": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        "06-estado": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 3
+            },
+            "nombre": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        "07-privado": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 3
+            },
+            "nombre": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      },
+      "required": [
+        "00-sistema",
+        "01-listas-semana",
+        "02-fichas",
+        "03-toques",
+        "04-plan-hubspot",
+        "05-informes",
+        "06-estado",
+        "07-privado"
+      ]
+    },
+    "privadas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "hubspot": {
+      "type": "object",
+      "properties": {
+        "portal_id": {
+          "type": "string"
+        },
+        "campana_nombre": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "required": [
+    "cliente",
+    "unidad",
+    "carpetas",
+    "privadas"
+  ]
+}

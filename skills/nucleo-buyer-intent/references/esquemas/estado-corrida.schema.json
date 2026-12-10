@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "estado-corrida",
+  "description": "Estado de una corrida para que se pueda reanudar desde Drive, sin depender del chat.",
+  "type": "object",
+  "properties": {
+    "cliente": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,40}$"
+    },
+    "corrida_id": {
+      "type": "string"
+    },
+    "tipo": {
+      "enum": [
+        "semanal",
+        "viernes",
+        "mensual",
+        "trimestral",
+        "cierre_cuenta"
+      ]
+    },
+    "iniciada": {
+      "type": "string",
+      "minLength": 10
+    },
+    "programada": {
+      "type": "boolean"
+    },
+    "pasos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "skill": {
+            "type": "string"
+          },
+          "estado": {
+            "enum": [
+              "pendiente",
+              "en_curso",
+              "completado",
+              "bloqueado"
+            ]
+          },
+          "puerta": {
+            "enum": [
+              "ninguna",
+              "aprobacion_cristian",
+              "aprobacion_dueno_cuenta",
+              "validacion_politica",
+              "confirmacion_ventas"
+            ]
+          },
+          "aprobado_por": {
+            "type": "string"
+          },
+          "nota": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "skill",
+          "estado"
+        ]
+      }
+    },
+    "bloqueos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "titulo_completo": {
+            "type": "string"
+          },
+          "responsable": {
+            "type": "string"
+          },
+          "decision_pedida": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "titulo_completo",
+          "responsable"
+        ]
+      }
+    }
+  },
+  "required": [
+    "cliente",
+    "corrida_id",
+    "tipo",
+    "iniciada",
+    "programada",
+    "pasos"
+  ]
+}

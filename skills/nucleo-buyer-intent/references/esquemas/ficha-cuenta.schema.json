@@ -1,0 +1,152 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ficha-cuenta",
+  "description": "Ficha por cuenta. Cada dato con fuente. Los contactos viven en 07-privado y aqui solo hay una referencia.",
+  "type": "object",
+  "properties": {
+    "cliente": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,40}$"
+    },
+    "cuenta_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,40}$"
+    },
+    "estado": {
+      "enum": [
+        "sin_investigar",
+        "triada",
+        "investigada",
+        "secuencia_en_borrador",
+        "aprobada",
+        "en_ejecucion",
+        "cerrada",
+        "derivada"
+      ]
+    },
+    "empresa": {
+      "type": "object",
+      "properties": {
+        "nombre": {
+          "type": "string"
+        },
+        "dominio": {
+          "type": "string"
+        },
+        "pais": {
+          "type": "string"
+        },
+        "tamano": {
+          "type": "string"
+        },
+        "sector": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "nombre",
+        "dominio"
+      ]
+    },
+    "senal": {
+      "type": "object",
+      "properties": {
+        "ultima_visita": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "visitantes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "paginas_vistas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "senales_14d": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "confianza": {
+          "enum": [
+            "alta",
+            "media",
+            "baja"
+          ]
+        }
+      },
+      "required": [
+        "ultima_visita",
+        "visitantes",
+        "paginas_vistas",
+        "confianza"
+      ]
+    },
+    "hechos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "dato": {
+            "type": "string"
+          },
+          "fuente_url": {
+            "type": "string",
+            "pattern": "^https?://"
+          }
+        },
+        "required": [
+          "dato",
+          "fuente_url"
+        ]
+      }
+    },
+    "necesidades": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "necesidad": {
+            "type": "string"
+          },
+          "item_portafolio": {
+            "type": "string"
+          },
+          "respaldo_pagina": {
+            "type": "string"
+          },
+          "solidez": {
+            "enum": [
+              "respaldada",
+              "hipotesis_debil"
+            ]
+          }
+        },
+        "required": [
+          "necesidad",
+          "item_portafolio",
+          "solidez"
+        ]
+      }
+    },
+    "contactos_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "por_que_ahora": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "cliente",
+    "cuenta_id",
+    "estado",
+    "empresa",
+    "senal"
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "plan-toques",
+  "description": "Plan de toques de una cuenta, en modo personal o secuencia. Nada se envia desde el plugin.",
+  "type": "object",
+  "properties": {
+    "cliente": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,40}$"
+    },
+    "cuenta_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,40}$"
+    },
+    "modo": {
+      "enum": [
+        "personal",
+        "secuencia"
+      ]
+    },
+    "toques": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "dia": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "canal": {
+            "enum": [
+              "correo",
+              "linkedin_manual",
+              "llamada"
+            ]
+          },
+          "contacto_cargo": {
+            "type": "string"
+          },
+          "asunto": {
+            "type": "string"
+          },
+          "texto": {
+            "type": "string",
+            "minLength": 10
+          },
+          "cta": {
+            "type": "string"
+          },
+          "automatizado": {
+            "type": "boolean"
+          },
+          "estado": {
+            "enum": [
+              "borrador",
+              "aprobado",
+              "enviado"
+            ]
+          }
+        },
+        "required": [
+          "numero",
+          "dia",
+          "canal",
+          "contacto_cargo",
+          "texto",
+          "estado"
+        ]
+      }
+    },
+    "politica": {
+      "type": "object",
+      "properties": {
+        "baja_incluida": {
+          "type": "boolean"
+        },
+        "explica_por_que_se_escribe": {
+          "type": "boolean"
+        },
+        "revision_legal_confirmada": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "baja_incluida",
+        "explica_por_que_se_escribe",
+        "revision_legal_confirmada"
+      ]
+    },
+    "aprobaciones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "quien": {
+            "type": "string"
+          },
+          "cuando": {
+            "type": "string",
+            "minLength": 10
+          }
+        },
+        "required": [
+          "quien",
+          "cuando"
+        ]
+      }
+    }
+  },
+  "required": [
+    "cliente",
+    "cuenta_id",
+    "modo",
+    "toques",
+    "politica"
+  ]
+}

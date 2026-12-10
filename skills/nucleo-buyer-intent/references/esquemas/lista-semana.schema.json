@@ -1,0 +1,147 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "lista-semana",
+  "description": "Lista de la corrida semanal: hasta 10 cuentas para trabajo y el destino de cada una.",
+  "type": "object",
+  "properties": {
+    "cliente": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,40}$"
+    },
+    "semana": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "generada": {
+      "type": "string",
+      "minLength": 10
+    },
+    "cupo_max": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "cuentas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cuenta_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{1,40}$"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "dominio": {
+            "type": "string"
+          },
+          "tipo_visitante": {
+            "enum": [
+              "prospecto",
+              "cliente_usuario",
+              "lead_atendido",
+              "competidor",
+              "dudoso"
+            ]
+          },
+          "puntaje": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7
+          },
+          "clasificacion": {
+            "enum": [
+              "trabajar",
+              "segunda_prioridad",
+              "observacion",
+              "no_aplica"
+            ]
+          },
+          "modo_contacto": {
+            "enum": [
+              "personal",
+              "secuencia",
+              "ninguno"
+            ]
+          },
+          "via_rapida_48h": {
+            "type": "boolean"
+          },
+          "ultima_visita": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "confianza_senal": {
+            "enum": [
+              "alta",
+              "media",
+              "baja"
+            ]
+          },
+          "paginas_vistas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "destino": {
+            "enum": [
+              "trabajar",
+              "cola",
+              "observacion",
+              "derivar",
+              "excluir"
+            ]
+          },
+          "dueno_crm": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "cuenta_id",
+          "nombre",
+          "dominio",
+          "tipo_visitante",
+          "clasificacion",
+          "destino",
+          "ultima_visita",
+          "confianza_senal"
+        ]
+      }
+    },
+    "resumen": {
+      "type": "object",
+      "properties": {
+        "leidas": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "validas": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "a_trabajo": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "leidas",
+        "validas",
+        "a_trabajo"
+      ]
+    }
+  },
+  "required": [
+    "cliente",
+    "semana",
+    "generada",
+    "cupo_max",
+    "cuentas",
+    "resumen"
+  ]
+}
