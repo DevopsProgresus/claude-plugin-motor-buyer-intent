@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+- Convenciones del puntaje documentadas: que mide cada componente y que significa cada categoria.
+- Señales definidas (servicios o precios, Visitor Intent, tres o mas personas, visitas en dos o mas dias) y `contar_senales`; dos o mas piden modo personal.
+- El primer aviso a ventas lleva un resumen basico por cuenta (`resumen_basico`), sin datos de personas. La ficha completa se hace solo para cuentas aprobadas por ventas.
+
 ## 0.2.0 (2026-12-10)
 - Avisos obligatorios al area comercial: catalogo de 12 puntos de intervencion, contrato `aviso-ventas`, `avisos.py` (destinatario, plazos, recordatorio, escalamiento, manifiesto) y bloque `ventas` en `destinos.json`.
 - El validador exige `aviso_id` en las puertas de ventas del estado de la corrida y en las cuentas con dueño en el CRM que pasan a trabajo.

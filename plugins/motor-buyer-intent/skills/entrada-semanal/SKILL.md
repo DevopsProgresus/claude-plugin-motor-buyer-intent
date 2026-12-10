@@ -18,10 +18,10 @@ Resuelve la unidad activa de Drive y baja `destinos.json` y el estado que necesi
 ## Pasos
 1. Aplicar Exclusiones. Una empresa excluida no se puntua.
 2. Triaje de cada una: prospecto, cliente o usuario, lead atendido, competidor o dudoso. Los competidores nuevos se proponen para Exclusiones (el cambio lo hace una persona por pantalla).
-3. Para cada prospecto: `python nucleo-buyer-intent/scripts/puntaje.py` con ajuste ICP, paginas, personas, dias desde la visita y señales de 14 dias. Anotar confianza de la señal.
+3. Para cada prospecto: `python nucleo-buyer-intent/scripts/puntaje.py` con ajuste ICP, paginas, personas, dias desde la visita y señales de 14 dias. Contar las señales con `contar_senales` (modo personal con dos o mas) y anotar confianza de la señal.
 4. Ordenar por puntaje, respetar el cupo de 10 y dejar el resto en cola, sin pasar de 30 dias desde la ultima visita.
 5. Las de puntaje 5 o mas se marcan con via rapida de 48 horas y se avisa de inmediato, sin esperar al lunes.
-6. Escribir `lista-semana` y validarlo. Registrar leidas, validas y a trabajo.
+6. Llenar `resumen_basico` de cada cuenta (industria, tamano, pais, que miro, por que ahora) solo con datos de la empresa y fuentes publicas, y escribir `lista-semana` validado. El aviso `lista-lunes` incluye ese resumen y pide aprobar, ajustar o pausar cuentas. Registrar leidas, validas y a trabajo.
 
 ## Puntos de intervencion de ventas (aviso obligatorio)
 Cada uno genera un aviso a ventas y deja la cuenta en espera hasta la respuesta:
@@ -36,4 +36,4 @@ Protocolo: `nucleo-buyer-intent/references/avisos-a-ventas.md`.
 `lista-semana-<fecha>.json` en `01-listas-semana`. En el chat: tabla corta con cuenta, tipo, puntaje, modo y destino.
 
 ## No hace
-No investiga a fondo (eso es `ficha-de-cuenta`), no escribe mensajes y no modifica Exclusiones ni vistas de Buyer Intent.
+No investiga a fondo (eso es `ficha-de-cuenta`, solo para cuentas que ventas aprobo), no escribe mensajes y no modifica Exclusiones ni vistas de Buyer Intent.

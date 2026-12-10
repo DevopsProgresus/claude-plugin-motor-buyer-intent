@@ -10,6 +10,27 @@ VENTANA_APILADAS_DIAS = 14
 PAGINAS = {"inicio_politica": 0, "blog": 1, "servicios": 2}
 
 
+SENALES = ("servicios_o_precios", "visitor_intent", "tres_o_mas_personas", "dos_o_mas_dias")
+
+
+def contar_senales(paginas, visitor_intent, personas, dias_distintos):
+    """Señales de interes de una empresa en la ventana de 14 dias (metodologia v3.1).
+
+    Una señal es un hecho distinto de interes: vio servicios o precios, Visitor Intent activo, tres o mas personas
+    distintas, o visitas en dos o mas dias distintos. Dos o mas señales piden modo personal.
+    """
+    activas = []
+    if paginas == "servicios":
+        activas.append("servicios_o_precios")
+    if visitor_intent:
+        activas.append("visitor_intent")
+    if personas >= 3:
+        activas.append("tres_o_mas_personas")
+    if dias_distintos >= 2:
+        activas.append("dos_o_mas_dias")
+    return len(activas), activas
+
+
 def puntuar(ajuste_icp, paginas, personas, dias_desde_visita, visitor_intent=False, senales_14d=1):
     if paginas not in PAGINAS:
         raise ValueError(f"paginas debe ser una de {sorted(PAGINAS)}")

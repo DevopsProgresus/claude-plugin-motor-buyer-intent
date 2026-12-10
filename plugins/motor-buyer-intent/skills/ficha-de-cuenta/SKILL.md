@@ -11,7 +11,7 @@ description: "Investiga una cuenta de la lista de la semana y deja su ficha con 
 Resuelve la unidad activa de Drive y baja `destinos.json` y el estado que necesites, siguiendo `nucleo-buyer-intent/references/protocolo-unidad-activa.md`. Sin unidad confirmada no se trabaja. Al terminar, valida cada contrato, arma `_publicar.json` y sube solo lo que declara.
 
 ## Entradas
-La cuenta en `lista-semana` (destino trabajar o cola), su señal y la ficha anterior si existe en `02-fichas`.
+Solo cuentas que ventas aprobo en la respuesta al aviso de la lista de la semana. La cuenta en `lista-semana` (destino trabajar o cola), su señal y la ficha anterior si existe en `02-fichas`.
 
 ## Pasos
 1. Identidad: dominio, pais, tamano, sector, con el sitio y LinkedIn. Si el nombre se confunde con otra empresa, queda como hipotesis hasta confirmar el dominio. Con confianza baja no se avanza.

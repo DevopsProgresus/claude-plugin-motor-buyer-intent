@@ -13,6 +13,13 @@ Ajuste ICP 0 o 1. Paginas: inicio o politica 0, blog 1, servicios o precios 2 (V
 5 o mas: Trabajar. 3 y 4: segunda prioridad. 0 a 2: observacion. Tope de frescura: con mas de 30 dias sin visita no se
 pasa de segunda prioridad. Confianza de la señal alta, media o baja; con baja no se avanza.
 
+## Convenciones del puntaje
+Cada punto responde a una pregunta. Ajuste (0 o 1): la empresa encaja con el ICP. Paginas (0 a 2): que tan cerca de una compra esta lo que miro, de inicio o politica (0) a blog (1) y servicios o precios (2); Visitor Intent suma 1 como minimo. Personas (0 a 2): cuantas personas distintas de la empresa visitaron, 1 es 0, 2 es 1, 3 o mas es 2. Recencia (0 a 2): hace cuanto fue la ultima visita, mas de 30 dias 0, 15 a 30 dias 1, 14 dias o menos 2. El total, de 0 a 7, ubica la cuenta: 5 o mas Trabajar (via rapida de 48 horas), 3 y 4 segunda prioridad (2 toques por correo), 0 a 2 observacion (no se contacta, se re-puntua cada mes). Con mas de 30 dias desde la ultima visita nunca pasa de segunda prioridad.
+
+## Señales y modo personal
+Una señal es un hecho distinto de interes de la misma empresa en los ultimos 14 dias: (1) vio servicios o precios, (2) Visitor Intent activo, (3) tres o mas personas distintas, (4) visitas en dos o mas dias distintos. `puntaje.py` las cuenta con `contar_senales`.
+El modo depende del numero de señales y es independiente del puntaje: el puntaje dice cuanto priorizar, las señales dicen como acercarse. Con dos o mas señales hay evidencia de evaluacion activa y una secuencia generica se leeria como ajena, asi que el mensaje se escribe a mano con el contexto de por que ahora (modo personal, siempre con aviso a ventas). Con una sola señal el interes es debil o inicial y se usa la secuencia multicanal.
+
 ## Modos de contacto
 Personal: dos o mas señales de la misma empresa en 14 dias. Mensaje escrito a mano, con contexto de por que ahora.
 Secuencia: una sola señal. Cuatro a cinco toques multicanal (correo, LinkedIn manual, llamada de ventas) con dos o

@@ -105,6 +105,43 @@
               "string",
               "null"
             ]
+          },
+          "senales": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "servicios_o_precios",
+                "visitor_intent",
+                "tres_o_mas_personas",
+                "dos_o_mas_dias"
+              ]
+            },
+            "description": "Señales activas en 14 dias. Dos o mas piden modo personal."
+          },
+          "resumen_basico": {
+            "type": "object",
+            "description": "Resumen de empresa para el primer aviso a ventas. Solo datos de la empresa, nunca de personas, y solo de fuentes publicas o de Buyer Intent.",
+            "properties": {
+              "industria": {
+                "type": "string"
+              },
+              "tamano": {
+                "type": "string"
+              },
+              "pais": {
+                "type": "string"
+              },
+              "que_miro": {
+                "type": "string"
+              },
+              "por_que_ahora": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "industria",
+              "que_miro"
+            ]
           }
         },
         "required": [

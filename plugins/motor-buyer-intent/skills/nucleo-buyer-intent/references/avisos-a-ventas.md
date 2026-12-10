@@ -44,3 +44,7 @@ Una corrida programada si envia los avisos internos: es el unico mensaje que no 
 
 ## Puntos de intervencion
 Ver `puntos-de-intervencion.json`. Cada punto tiene titulo completo, skill, rol destinatario, plazo y que pasa al vencer.
+
+
+## Contenido del primer aviso (lista de la semana)
+El aviso `lista-lunes` lleva, por cada cuenta, un resumen basico y no la investigacion completa: nombre y dominio, industria, tamano y pais si se conocen (de Buyer Intent o fuentes publicas), que miro y cuantas personas, ultima visita, puntaje con sus componentes y modo de contacto propuesto. Nunca nombres ni datos de personas. La ficha completa con contactos se hace solo para las cuentas que ventas apruebe en su respuesta.

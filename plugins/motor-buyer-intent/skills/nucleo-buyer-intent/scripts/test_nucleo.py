@@ -199,6 +199,15 @@ class TestAvisos(unittest.TestCase):
         self.assertEqual(vc.validar("destinos", DEST_V), [])
         espacio.validar_destinos(DEST_V)
 
+class TestSenales(unittest.TestCase):
+    def test_contar(self):
+        import puntaje
+        n, a = puntaje.contar_senales("servicios", False, 3, 1)
+        self.assertEqual(n, 2)
+        self.assertIn("tres_o_mas_personas", a)
+        self.assertEqual(puntaje.contar_senales("blog", False, 1, 1)[0], 0)
+        self.assertEqual(puntaje.contar_senales("servicios", True, 3, 2)[0], 4)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
