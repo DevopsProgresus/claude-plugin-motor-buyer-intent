@@ -22,7 +22,7 @@ envian por defecto.
 1. La skill llama `avisos.crear_aviso(punto, destinos, cuenta_id=..., dueno_email=..., resumen=...)`, valida el contrato
    `aviso-ventas` y escribe el paso del estado de la corrida como `esperando_ventas` con su `aviso_id`.
 2. `avisos.escribir_manifiesto_avisos([...])` deja `_avisos.json`.
-3. La sesion envia cada aviso `automatico` y `pendiente` con el conector de Google Chat (o correo, segun `canal`),
+3. La sesion envia cada aviso `automatico` y `pendiente` con el conector de Google Chat (o correo, segun `canal`; el correo declarado es el respaldo si Chat falla, campo `canal_respaldo`),
    guarda `referencia_mensaje` y `enviado_en`, y sube el aviso a `06-estado`. Los `con_aprobacion` se muestran a
    Cristian antes de enviar. Si el conector falla, `fallido`: se informa y no se reintenta en bucle.
 4. La corrida sigue con lo demas y deja esa cuenta en espera. Esperar a ventas no bloquea el resto de la lista.

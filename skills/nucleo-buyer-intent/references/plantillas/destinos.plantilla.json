@@ -51,27 +51,31 @@
     "equipo": [
       {
         "rol": "coordinador_ventas",
-        "nombre": "COMPLETAR",
+        "nombre": "Angie Ramirez",
         "email": "completar@progresus.co",
-        "canal": "google_chat"
+        "canal": "google_chat",
+        "canal_respaldo": "correo"
       },
       {
         "rol": "soporte",
-        "nombre": "COMPLETAR",
+        "nombre": "Angie Ramirez",
         "email": "completar@progresus.co",
-        "canal": "google_chat"
+        "canal": "google_chat",
+        "canal_respaldo": "correo"
       },
       {
         "rol": "responsable_enlace_descubrimiento",
-        "nombre": "COMPLETAR",
+        "nombre": "Carolina Gomez",
         "email": "completar@progresus.co",
-        "canal": "google_chat"
+        "canal": "google_chat",
+        "canal_respaldo": "correo"
       },
       {
         "rol": "escalamiento",
-        "nombre": "COMPLETAR",
+        "nombre": "Oswaldo Medrano",
         "email": "completar@progresus.co",
-        "canal": "google_chat"
+        "canal": "google_chat",
+        "canal_respaldo": "correo"
       }
     ]
   }

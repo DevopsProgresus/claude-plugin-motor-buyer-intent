@@ -205,6 +205,13 @@
                   "google_chat",
                   "correo"
                 ]
+              },
+              "canal_respaldo": {
+                "enum": [
+                  "correo",
+                  "google_chat"
+                ],
+                "description": "Canal de respaldo si el principal falla. El correo declarado sirve de respaldo."
               }
             },
             "required": [
