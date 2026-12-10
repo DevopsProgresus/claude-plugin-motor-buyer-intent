@@ -1,0 +1,17 @@
+{
+  "name": "progresus-plugins",
+  "description": "Plugins internos de Progresus para marketing y ventas sobre HubSpot.",
+  "owner": {
+    "name": "Progresus",
+    "email": "cristian@progresus.co"
+  },
+  "plugins": [
+    {
+      "name": "motor-buyer-intent",
+      "source": "./plugins/motor-buyer-intent",
+      "description": "Acercamiento comercial a empresas con intencion de compra detectadas por HubSpot Buyer Intent: triaje, puntaje, fichas, borradores de toques, avisos al area de ventas y estado en una unidad compartida de Drive.",
+      "category": "ventas",
+      "tags": ["buyer-intent", "hubspot", "prospeccion", "drive"]
+    }
+  ]
+}

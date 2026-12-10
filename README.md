@@ -1,40 +1,9 @@
-# motor-buyer-intent
+# Plugins de Progresus
 
-Plugin de Claude para el proceso de acercamiento comercial a empresas con intencion de compra que HubSpot Buyer Intent detecta en un sitio web. Convierte la metodologia en insumos revisables: lista de la semana, fichas de cuenta, borradores de toques y plan de objetos de HubSpot.
+Marketplace de plugins internos de Progresus. El archivo `.claude-plugin/marketplace.json` lista los plugins y cada uno vive en `plugins/<nombre>`.
 
-Pensado para Progresus (progresus.co), pero no lleva ningun cliente adentro: cada unidad compartida de Drive declara el suyo en `destinos.json`.
+| Plugin | Para que sirve |
+| --- | --- |
+| `motor-buyer-intent` | Acercamiento comercial a empresas detectadas por HubSpot Buyer Intent, con estado en Drive y avisos al area de ventas |
 
-## Principios
-- **Todo el estado vive en una unidad compartida de Drive**, no en la conversacion. Si el chat se pierde, la siguiente corrida lee todo desde Drive.
-- **Contratos JSON** con esquema y validador para cada pieza de trabajo.
-- **El plugin no envia mensajes a la empresa prospecto.** Redacta, prepara y propone; aprueban y envian personas.
-- **Avisos obligatorios a ventas.** En todo punto donde el area comercial interviene o verifica, el plugin envia un aviso directo a la persona responsable y la cuenta espera su respuesta.
-- **HubSpot solo con documentacion oficial verificada** y con aprobacion antes de crear nada.
-- **Sin ningun dato de personas fuera de la carpeta privada.**
-
-## Skills (7)
-| Skill | Para que |
-|---|---|
-| `nucleo-buyer-intent` | Biblioteca: protocolo de Drive, esquemas, validador, puntaje, metodologia |
-| `entrada-semanal` | Lee señales, triaje, puntaje, modo de contacto, lista de la semana |
-| `ficha-de-cuenta` | Investiga la cuenta con fuente en cada dato y propone contactos |
-| `copy-de-toques` | Redacta secuencia multicanal o mensaje personal |
-| `operacion-hubspot-bi` | Plan y creacion aprobada de objetos de HubSpot |
-| `informe-de-ciclo` | Revision de viernes, cierre de semana 4, embudo y pendientes |
-| `orquestador-buyer-intent` | Encadena todo con puertas de aprobacion y estado en Drive |
-
-## Puesta en marcha en una unidad nueva
-1. Conectar Google Drive y HubSpot en Claude.
-2. Elegir la unidad compartida y crear las ocho carpetas de `skills/nucleo-buyer-intent/references/plantillas/destinos.plantilla.json`.
-3. Completar `destinos.json` con los IDs reales y subirlo a `00-sistema`.
-4. Pedirle a Claude "corre la entrada semanal": preguntara la unidad y confirmara antes de trabajar.
-
-Detalle en `docs/guia-de-uso.md`.
-
-## Pruebas
-```
-python skills/nucleo-buyer-intent/scripts/test_nucleo.py
-```
-
-## Estado
-Version 0.2.0, fase 1: lectura y borradores. La creacion de objetos en HubSpot (fase 2) y de secuencias y flujos por API (fase 3) se habilitan despues de probarlas.
+Cada plugin trae su propio README. El repositorio debe ser privado o interno para sincronizarse con la organizacion.
