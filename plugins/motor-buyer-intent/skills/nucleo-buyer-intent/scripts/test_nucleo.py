@@ -108,6 +108,23 @@ class TestContratos(unittest.TestCase):
         d["politica"]["revision_legal_confirmada"] = True
         self.assertEqual(vc.validar("plan-toques", d), [])
 
+    def test_modo_personal_lo_ejecuta_el_vendedor_con_contexto(self):
+        base = {"cliente": "acme", "cuenta_id": "cuenta-x", "modo": "personal",
+                "politica": {"baja_incluida": True, "explica_por_que_se_escribe": True, "revision_legal_confirmada": False}}
+        t1 = {"numero": 1, "dia": 0, "canal": "llamada", "contacto_cargo": "Gerente", "texto": "Guion de apertura breve", "estado": "borrador", "ejecutor": "vendedor"}
+        t2 = {"numero": 2, "dia": 1, "canal": "correo", "contacto_cargo": "Gerente", "texto": "Seguimiento tras la llamada", "estado": "borrador", "ejecutor": "vendedor"}
+        d = dict(base, toques=[t1, t2])
+        self.assertTrue(any("contexto_previo" in e for e in vc.validar("plan-toques", d)))
+        t2["contexto_previo"] = "Pidio ver precios de sitio en HubSpot"
+        self.assertEqual(vc.validar("plan-toques", d), [])
+        t1["ejecutor"] = "hubspot"
+        self.assertTrue(any("ejecuta el vendedor" in e for e in vc.validar("plan-toques", d)))
+
+    def test_aviso_modo_personal_aclara_que_es_recomendacion(self):
+        a = avisos.crear_aviso("modo-personal", DEST_V, hoy=date(2026, 12, 14))
+        self.assertIn("recomendacion", a["mensaje"])
+        self.assertIn("desde tu cuenta", a["mensaje"])
+
     def test_plan_hubspot_creado_sin_fuente_falla(self):
         d = {"cliente": "acme", "generado": "2026-12-14T09:00:00", "campana": {"nombre": "BI"},
              "objetos": [{"tipo": "campana", "nombre": "BI", "estado": "creado", "via": "herramienta_hubspot", "aprobado_por": "Cristian"}]}

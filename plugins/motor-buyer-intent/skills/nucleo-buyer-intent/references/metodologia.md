@@ -18,7 +18,7 @@ Cada punto responde a una pregunta. Ajuste (0 o 1): la empresa encaja con el ICP
 
 ## Señales y modo personal
 Una señal es un hecho distinto de interes de la misma empresa en los ultimos 14 dias: (1) vio servicios o precios, (2) Visitor Intent activo, (3) tres o mas personas distintas, (4) visitas en dos o mas dias distintos. `puntaje.py` las cuenta con `contar_senales`.
-El modo depende del numero de señales y es independiente del puntaje: el puntaje dice cuanto priorizar, las señales dicen como acercarse. Con dos o mas señales hay evidencia de evaluacion activa y una secuencia generica se leeria como ajena, asi que el mensaje se escribe a mano con el contexto de por que ahora (modo personal, siempre con aviso a ventas). Con una sola señal el interes es debil o inicial y se usa la secuencia multicanal.
+El modo depende del numero de señales y es independiente del puntaje: el puntaje dice cuanto priorizar, las señales dicen como acercarse. Todos los mensajes son personalizados; lo que cambia es la profundidad y quien los envia. Modo personal (dos o mas señales, equivale a ABM 1:1): investigacion y mensaje propios de esa empresa y persona, enviado por el vendedor desde su cuenta, con llamada como primer toque si hay persona conocida con telefono. Secuencia (una señal, equivale a 1:pocos): mensajes personalizados por tema, industria y necesidad, enviados desde HubSpot tras la aprobacion, con el correo primero. El modo es una recomendacion que ventas puede cambiar.
 
 ## Modos de contacto
 Personal: dos o mas señales de la misma empresa en 14 dias. Mensaje escrito a mano, con contexto de por que ahora.

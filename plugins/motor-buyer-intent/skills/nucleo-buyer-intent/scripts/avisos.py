@@ -68,6 +68,13 @@ def destinatario(punto_id, destinos, dueno_email=None):
     return p, (f"rol {rol}" if p else f"el rol {rol} no esta declarado en destinos.json")
 
 
+EXTRA_TEXTO = {
+    "lista-lunes": "El modo de contacto de cada cuenta es una recomendacion y puedes cambiarlo.",
+    "modo-personal": ("El modo personal es una recomendacion y puedes cambiarlo. Si lo mantienes, el mensaje lo envias tu desde "
+                      "tu cuenta; te dejo un borrador y, si hay una persona conocida con telefono, un guion de apertura para llamarla."),
+}
+
+
 def crear_aviso(punto_id, destinos, hoy=None, cuenta_id=None, dueno_email=None, resumen="",
                 enlace_ficha=None, programada=False):
     hoy = hoy or date.today()
@@ -75,8 +82,9 @@ def crear_aviso(punto_id, destinos, hoy=None, cuenta_id=None, dueno_email=None, 
     dest, nota = destinatario(punto_id, destinos, dueno_email)
     vence = sumar_dias_habiles(hoy, p["plazo_dias_habiles"])
     cuenta_txt = f" Cuenta: {cuenta_id}." if cuenta_id else ""
+    extra = EXTRA_TEXTO.get(punto_id, "")
     cuerpo = (f"Hola. Necesito tu intervencion en el proceso Buyer Intent: {p['titulo_completo']}.{cuenta_txt} "
-              f"{resumen.strip()} ").rstrip() + " "
+              f"{resumen.strip()} {extra} ").replace("  ", " ").rstrip() + " "
     if enlace_ficha:
         cuerpo += f"Detalle: {enlace_ficha} "
     cuerpo += (f"Responde en este mismo mensaje con tu decision (aprobada, ajustes, pausar o continuar) antes del "

@@ -80,6 +80,11 @@ def reglas_de_negocio(tipo, d):
                 e.append(f"plan-toques: el toque {t.get('numero')} de LinkedIn no puede ser automatizado")
         if d.get("modo") == "personal" and any(t.get("canal") == "correo" and t.get("automatizado") for t in d.get("toques", [])):
             e.append("plan-toques: el modo personal no entra a secuencia automatica")
+        for t in d.get("toques", []):
+            if (d.get("modo") == "personal" or t.get("canal") in ("llamada", "linkedin_manual")) and t.get("ejecutor") != "vendedor":
+                e.append(f"plan-toques: el toque {t.get('numero')} lo ejecuta el vendedor desde su cuenta (ejecutor vendedor)")
+            if d.get("modo") == "personal" and t.get("numero", 1) > 1 and not str(t.get("contexto_previo", "")).strip():
+                e.append(f"plan-toques: el toque {t.get('numero')} en modo personal necesita contexto_previo (lo que paso en el toque anterior)")
     if tipo == "lista-semana":
         a_trabajo = [c for c in d.get("cuentas", []) if c.get("destino") == "trabajar"]
         if len(a_trabajo) > d.get("cupo_max", 10):

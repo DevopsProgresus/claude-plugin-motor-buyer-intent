@@ -48,3 +48,6 @@ Ver `puntos-de-intervencion.json`. Cada punto tiene titulo completo, skill, rol 
 
 ## Contenido del primer aviso (lista de la semana)
 El aviso `lista-lunes` lleva, por cada cuenta, un resumen basico y no la investigacion completa: nombre y dominio, industria, tamano y pais si se conocen (de Buyer Intent o fuentes publicas), que miro y cuantas personas, ultima visita, puntaje con sus componentes y modo de contacto propuesto. Nunca nombres ni datos de personas. La ficha completa con contactos se hace solo para las cuentas que ventas apruebe en su respuesta.
+
+## Registro de lo que ocurre en cada toque
+Ventas registra lo ejecutado en HubSpot (llamada o nota en la empresa) o lo responde al aviso: fecha, resultado (sin respuesta, no contesto, conversacion, respuesta positiva, respuesta negativa, baja) y una nota corta. El plugin lo lee al empezar cada corrida y lo usa como contexto del siguiente toque. Una respuesta negativa o una baja detiene la secuencia de esa cuenta y activa el aviso correspondiente.

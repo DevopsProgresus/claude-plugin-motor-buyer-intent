@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+- Modo personal: lo envia el vendedor desde su cuenta; con persona conocida y telefono, el primer toque es una llamada con guion de apertura.
+- El aviso aclara que el modo de contacto es una recomendacion que ventas puede cambiar.
+- Toques con `ejecutor`, `contexto_previo` y `registro`; el validador exige ejecutor vendedor en modo personal, llamadas y LinkedIn, y contexto previo desde el toque 2 en modo personal.
+
 ## 0.3.0
 - Convenciones del puntaje documentadas: que mide cada componente y que significa cada categoria.
 - Señales definidas (servicios o precios, Visitor Intent, tres o mas personas, visitas en dos o mas dias) y `contar_senales`; dos o mas piden modo personal.
