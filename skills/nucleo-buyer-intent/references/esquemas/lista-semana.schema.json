@@ -99,6 +99,12 @@
               "string",
               "null"
             ]
+          },
+          "aviso_id": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [

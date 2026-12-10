@@ -23,6 +23,15 @@ Resuelve la unidad activa de Drive y baja `destinos.json` y el estado que necesi
 5. Las de puntaje 5 o mas se marcan con via rapida de 48 horas y se avisa de inmediato, sin esperar al lunes.
 6. Escribir `lista-semana` y validarlo. Registrar leidas, validas y a trabajo.
 
+## Puntos de intervencion de ventas (aviso obligatorio)
+Cada uno genera un aviso a ventas y deja la cuenta en espera hasta la respuesta:
+- Lista de la semana lista: aviso al coordinador de ventas (`lista-lunes`).
+- Cuenta de puntaje 5 o mas: aviso al dueño o al coordinador dentro de 48 horas (`via-rapida-48h`).
+- Cuenta con dueño en el CRM: aviso al dueño antes de contactarla (`cuenta-con-dueno`). Sin `aviso_id` en la lista, el validador no deja pasarla a trabajo.
+- Lead ya atendido o enlace de descubrimiento abierto: aviso a quien envio el enlace (`lead-atendido`).
+- Visitas al portal de soporte: aviso a Soporte (`cliente-usuario`).
+Protocolo: `nucleo-buyer-intent/references/avisos-a-ventas.md`.
+
 ## Salida
 `lista-semana-<fecha>.json` en `01-listas-semana`. En el chat: tabla corta con cuenta, tipo, puntaje, modo y destino.
 

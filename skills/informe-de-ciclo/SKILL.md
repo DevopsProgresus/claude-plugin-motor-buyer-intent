@@ -23,6 +23,11 @@ Cuentas validas, errores de triaje (debe ser cero), dias al primer toque, respue
 4. Paquete de pendientes: una lista unica con titulo completo de lo que se aprueba o ajusta y la decision pedida. Nunca codigos.
 5. Validar `informe-ciclo`.
 
+## Puntos de intervencion de ventas (aviso obligatorio)
+- Revision de los viernes: aviso al coordinador con el resumen del periodo (`revision-viernes`).
+- Cierre de semana 4 de cada cuenta: aviso al dueño para decidir seguir o pausar (`cierre-semana-4`). Sin respuesta, se recuerda y la cuenta pasa a observacion segun los criterios de salida.
+Protocolo: `nucleo-buyer-intent/references/avisos-a-ventas.md`.
+
 ## Salida
 `informe-<tipo>-<fecha>.json` en `05-informes` y un resumen corto en el chat con el paquete de pendientes.
 

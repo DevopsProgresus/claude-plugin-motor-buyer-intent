@@ -87,8 +87,24 @@ def reglas_de_negocio(tipo, d):
         for c in a_trabajo:
             if c.get("tipo_visitante") != "prospecto":
                 e.append(f"lista-semana: '{c.get('cuenta_id')}' pasa a trabajo sin ser prospecto")
+            if c.get("dueno_crm") and not c.get("aviso_id"):
+                e.append(f"lista-semana: '{c.get('cuenta_id')}' tiene dueno en el CRM y pasa a trabajo sin aviso_id al dueno")
             if c.get("confianza_senal") == "baja":
                 e.append(f"lista-semana: '{c.get('cuenta_id')}' tiene confianza baja y no puede pasar a trabajo")
+    if tipo == "aviso-ventas":
+        if "@" in d.get("mensaje", ""):
+            e.append("aviso-ventas: el mensaje no puede llevar correos ni datos de personas de la empresa prospecto")
+        if d.get("envio", {}).get("estado") == "enviado" and not d.get("destinatario"):
+            e.append("aviso-ventas: figura como enviado sin destinatario")
+        r = d.get("respuesta", {})
+        if r.get("estado") == "recibida" and not (r.get("decision") and r.get("cuando")):
+            e.append("aviso-ventas: una respuesta recibida exige decision y fecha")
+    if tipo == "estado-corrida":
+        for p in d.get("pasos", []):
+            if p.get("estado") == "esperando_ventas" and not p.get("aviso_id"):
+                e.append(f"estado-corrida: el paso '{p.get('skill')}' espera a ventas sin aviso_id: el aviso es obligatorio")
+            if p.get("puerta") in ("aprobacion_dueno_cuenta", "confirmacion_ventas", "aviso_ventas") and not p.get("aviso_id"):
+                e.append(f"estado-corrida: el paso '{p.get('skill')}' tiene una puerta de ventas sin aviso_id")
     if tipo == "plan-hubspot":
         for o in d.get("objetos", []):
             if o.get("estado") in ("creado", "verificado") and not o.get("fuente_doc_url"):

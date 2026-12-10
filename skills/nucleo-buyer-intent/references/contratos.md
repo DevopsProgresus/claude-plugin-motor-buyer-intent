@@ -12,6 +12,7 @@ Cada pieza de trabajo es un archivo JSON con esquema en `references/esquemas/` y
 | `plan-toques` | copy-de-toques | `03-toques` | toque aprobado exige revision legal confirmada y aprobaciones; LinkedIn solo manual; modo personal no va a secuencia automatica |
 | `plan-hubspot` | operacion-hubspot-bi | `04-plan-hubspot` | objeto creado exige fuente de documentacion oficial y aprobacion |
 | `estado-corrida` | orquestador | `06-estado` | cada paso con estado; los bloqueos llevan titulo completo |
+| `aviso-ventas` | cada skill en un punto de intervencion | `06-estado` | sin correos de personas del prospecto; respuesta recibida exige decision y fecha; destinatario declarado |
 | `informe-ciclo` | informe-de-ciclo | `05-informes` | pendientes con titulo completo y decision pedida |
 
 Los nombres de archivo llevan fecha y cuenta: `lista-semana-2026-12-14.json`, `ficha-<cuenta_id>.json`,

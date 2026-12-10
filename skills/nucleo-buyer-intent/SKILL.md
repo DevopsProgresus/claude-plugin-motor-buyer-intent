@@ -1,6 +1,6 @@
 ---
 name: nucleo-buyer-intent
-description: "Biblioteca unica del plugin motor-buyer-intent. Contiene el protocolo de unidad activa en Drive, los ocho esquemas JSON (destinos, lista-semana, ficha-cuenta, contactos, plan-toques, plan-hubspot, estado-corrida, informe-ciclo), el validador, el calculo de puntaje y la metodologia. No genera entregables. Usala antes que cualquier otra skill del plugin, para resolver la unidad compartida de Drive y validar contratos."
+description: "Biblioteca unica del plugin motor-buyer-intent. Contiene el protocolo de unidad activa en Drive, los nueve esquemas JSON (destinos, lista-semana, ficha-cuenta, contactos, plan-toques, plan-hubspot, estado-corrida, informe-ciclo, aviso-ventas), el validador, el calculo de puntaje y la metodologia. No genera entregables. Usala antes que cualquier otra skill del plugin, para resolver la unidad compartida de Drive y validar contratos."
 ---
 
 # Nucleo Buyer Intent
@@ -24,6 +24,13 @@ sigue `references/protocolo-unidad-activa.md`:
 
 Sin `destinos.json` valido la corrida se detiene y lo dice. No se crea ni se asume.
 
+## Regla de avisos al area comercial
+
+En todo punto donde ventas interviene o verifica, la skill genera un aviso directo y la corrida espera la respuesta
+para continuar. Por defecto el aviso se envia: no es opcional ni depende de que alguien lo recuerde.
+El catalogo de puntos esta en `references/puntos-de-intervencion.json` (`python scripts/avisos.py puntos`).
+Detalle del envio, la espera y el plazo en `references/avisos-a-ventas.md`.
+
 ## Que contiene
 
 | Necesitas | Lee |
@@ -32,12 +39,14 @@ Sin `destinos.json` valido la corrida se detiene y lo dice. No se crea ni se asu
 | Forma de cada contrato y reglas de negocio | `references/contratos.md` y `references/esquemas/` |
 | Triaje, puntaje, modos de contacto, ciclo | `references/metodologia.md` |
 | Cuidados de datos y politica de contacto | `references/politica-contacto.md` |
+| Avisos a ventas, plazos y escalamiento | `references/avisos-a-ventas.md` y `references/puntos-de-intervencion.json` |
 | Completar `destinos.json` en una unidad nueva | `references/plantillas/destinos.plantilla.json` |
 
 ## Scripts
 
 - `scripts/espacio.py`: unidad activa, destinos, aislamiento por cliente, manifiesto de publicacion.
 - `scripts/valida_contrato.py <tipo> <archivo> [--coherencia]`: valida un contrato y sus reglas de negocio.
+- `scripts/avisos.py`: catalogo de puntos de intervencion, aviso a ventas, destinatario, plazos, escalamiento y manifiesto `_avisos.json`.
 - `scripts/puntaje.py '<json>'`: puntaje, clasificacion, modo de contacto y via rapida de 48 horas.
 - `scripts/test_nucleo.py`: pruebas. Correrlas antes de publicar una version.
 

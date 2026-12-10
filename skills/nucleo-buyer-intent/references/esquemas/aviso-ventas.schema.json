@@ -1,0 +1,197 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "aviso-ventas",
+  "description": "Aviso directo al area comercial en un punto de intervencion o verificacion. Lo genera la skill, lo envia la sesion con el conector de Google Chat o de correo, y la corrida espera la respuesta para continuar. Sin datos de personas de la empresa prospecto.",
+  "type": "object",
+  "properties": {
+    "cliente": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,40}$"
+    },
+    "aviso_id": {
+      "type": "string",
+      "minLength": 6
+    },
+    "punto": {
+      "enum": [
+        "lista-lunes",
+        "via-rapida-48h",
+        "cuenta-con-dueno",
+        "lead-atendido",
+        "cliente-usuario",
+        "modo-personal",
+        "aprobar-secuencia",
+        "detener-conversacion",
+        "entrega-respuesta",
+        "baja-o-queja",
+        "revision-viernes",
+        "cierre-semana-4"
+      ]
+    },
+    "titulo_completo": {
+      "type": "string",
+      "minLength": 10
+    },
+    "cuenta_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "creado": {
+      "type": "string",
+      "minLength": 10
+    },
+    "programada": {
+      "type": "boolean"
+    },
+    "destinatario": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "rol": {
+          "type": "string"
+        },
+        "nombre": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string",
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        },
+        "canal": {
+          "enum": [
+            "google_chat",
+            "correo"
+          ]
+        }
+      },
+      "required": [
+        "rol",
+        "email",
+        "canal"
+      ]
+    },
+    "mensaje": {
+      "type": "string",
+      "minLength": 20
+    },
+    "plazo_vence": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "al_vencer": {
+      "enum": [
+        "escalar",
+        "observacion"
+      ]
+    },
+    "envio": {
+      "type": "object",
+      "properties": {
+        "modo": {
+          "enum": [
+            "automatico",
+            "con_aprobacion"
+          ]
+        },
+        "estado": {
+          "enum": [
+            "pendiente",
+            "enviado",
+            "sin_contacto",
+            "fallido"
+          ]
+        },
+        "enviado_en": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "referencia_mensaje": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "modo",
+        "estado"
+      ]
+    },
+    "respuesta": {
+      "type": "object",
+      "properties": {
+        "estado": {
+          "enum": [
+            "esperando",
+            "recibida",
+            "vencida"
+          ]
+        },
+        "decision": {
+          "enum": [
+            "aprobada",
+            "ajustes",
+            "pausar",
+            "continuar",
+            "detener",
+            "tomada",
+            "sin_decision"
+          ]
+        },
+        "texto": {
+          "type": "string"
+        },
+        "cuando": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "estado"
+      ]
+    },
+    "escalamiento": {
+      "type": "object",
+      "properties": {
+        "estado": {
+          "enum": [
+            "no_aplica",
+            "recordado",
+            "escalado"
+          ]
+        },
+        "a_quien": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "estado"
+      ]
+    }
+  },
+  "required": [
+    "cliente",
+    "aviso_id",
+    "punto",
+    "titulo_completo",
+    "creado",
+    "programada",
+    "mensaje",
+    "plazo_vence",
+    "al_vencer",
+    "envio",
+    "respuesta",
+    "escalamiento"
+  ]
+}

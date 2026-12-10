@@ -1,7 +1,8 @@
 import json, os, sys, tempfile, unittest
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
-import espacio, puntaje, valida_contrato as vc
+import espacio, puntaje, avisos, valida_contrato as vc
+from datetime import date
 
 DEST = {
     "cliente": "acme", "unidad": {"nombre": "Acme-Marketing", "id": "u1"},
@@ -114,6 +115,89 @@ class TestContratos(unittest.TestCase):
 
     def test_campo_faltante(self):
         self.assertTrue(vc.validar("informe-ciclo", {"cliente": "acme"}))
+
+
+
+DEST_V = dict(DEST, ventas={"dominio_interno": "progresus.co", "equipo": [
+    {"rol": "coordinador_ventas", "nombre": "Coord", "email": "coord@progresus.co", "canal": "google_chat"},
+    {"rol": "escalamiento", "nombre": "Jefe", "email": "jefe@progresus.co", "canal": "google_chat"}]})
+
+
+class TestAvisos(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        os.environ["BI_ESPACIO"] = self.tmp
+        os.environ.pop("BI_UNIDAD", None)
+        with open(os.path.join(self.tmp, "destinos.json"), "w") as f:
+            json.dump(DEST_V, f)
+        espacio.fijar_unidad("Acme-Marketing")
+
+    def test_todo_punto_tiene_titulo_y_destinatario_rol(self):
+        for p in avisos.cargar_catalogo().values():
+            self.assertTrue(len(p["titulo_completo"]) > 10)
+            self.assertTrue(p["espera_respuesta"])
+
+    def test_aviso_a_dueno_interno_es_automatico_y_valido(self):
+        a = avisos.crear_aviso("aprobar-secuencia", DEST_V, hoy=date(2026, 12, 10), cuenta_id="cuenta-x",
+                               dueno_email="ana@progresus.co", resumen="Puntaje 6, tema de interes: sitio web.")
+        self.assertEqual(a["envio"]["modo"], "automatico")
+        self.assertEqual(a["plazo_vence"], "2026-12-14")
+        a.pop("_nota_destinatario")
+        self.assertEqual(vc.validar("aviso-ventas", a), [])
+
+    def test_destinatario_externo_exige_aprobacion(self):
+        a = avisos.crear_aviso("aprobar-secuencia", DEST_V, hoy=date(2026, 12, 10), cuenta_id="c-x", dueno_email="x@otra.com")
+        self.assertEqual(a["envio"]["modo"], "con_aprobacion")
+
+    def test_sin_dueno_va_al_coordinador(self):
+        a = avisos.crear_aviso("cuenta-con-dueno", DEST_V, hoy=date(2026, 12, 10), cuenta_id="c-x")
+        self.assertEqual(a["destinatario"]["email"], "coord@progresus.co")
+
+    def test_rol_sin_declarar_no_adivina_correo(self):
+        a = avisos.crear_aviso("cliente-usuario", DEST_V, hoy=date(2026, 12, 10), cuenta_id="c-x")
+        self.assertIsNone(a["destinatario"])
+        self.assertEqual(a["envio"]["estado"], "sin_contacto")
+        self.assertEqual(avisos.estado_plazo(a)["accion"], "informar_a_cristian")
+
+    def test_aviso_no_lleva_datos_de_personas(self):
+        with self.assertRaises(ValueError):
+            avisos.crear_aviso("lista-lunes", DEST_V, resumen="Contacto: juan@empresa.com")
+
+    def test_plazo_recordatorio_escalamiento(self):
+        a = avisos.crear_aviso("aprobar-secuencia", DEST_V, hoy=date(2026, 12, 10), cuenta_id="c-x", dueno_email="a@progresus.co")
+        a["envio"]["estado"] = "enviado"
+        self.assertEqual(avisos.estado_plazo(a, hoy=date(2026, 12, 11))["accion"], "esperar")
+        self.assertEqual(avisos.estado_plazo(a, hoy=date(2026, 12, 15))["accion"], "recordar")
+        a["escalamiento"]["estado"] = "recordado"
+        r = avisos.estado_plazo(a, hoy=date(2026, 12, 16), destinos=DEST_V)
+        self.assertEqual((r["accion"], r["a_quien"]), ("escalar", "jefe@progresus.co"))
+        b = avisos.crear_aviso("cuenta-con-dueno", DEST_V, hoy=date(2026, 12, 10), cuenta_id="c-y", dueno_email="a@progresus.co")
+        b["envio"]["estado"] = "enviado"; b["escalamiento"]["estado"] = "recordado"
+        self.assertEqual(avisos.estado_plazo(b, hoy=date(2026, 12, 30))["accion"], "pasar_a_observacion")
+
+    def test_respuesta_permite_continuar(self):
+        a = avisos.crear_aviso("lista-lunes", DEST_V, hoy=date(2026, 12, 10))
+        avisos.registrar_respuesta(a, "aprobada", "ok")
+        self.assertEqual(avisos.estado_plazo(a)["accion"], "continuar")
+
+    def test_corrida_esperando_ventas_exige_aviso(self):
+        d = {"cliente": "acme", "corrida_id": "c1", "tipo": "semanal", "iniciada": "2026-12-14T08:00:00", "programada": True,
+             "pasos": [{"skill": "copy-de-toques", "estado": "esperando_ventas", "puerta": "aviso_ventas"}]}
+        self.assertTrue(any("aviso" in e for e in vc.validar("estado-corrida", d)))
+        d["pasos"][0]["aviso_id"] = "2026-12-14-aprobar-secuencia-c-x"
+        self.assertEqual(vc.validar("estado-corrida", d), [])
+
+    def test_cuenta_con_dueno_sin_aviso_no_pasa(self):
+        d = {"cliente": "acme", "semana": "2026-12-14", "generada": "2026-12-14T08:00:00", "cupo_max": 10,
+             "cuentas": [{"cuenta_id": "c-x", "nombre": "X", "dominio": "x.com", "tipo_visitante": "prospecto",
+                          "clasificacion": "trabajar", "destino": "trabajar", "ultima_visita": "2026-12-12",
+                          "confianza_senal": "alta", "dueno_crm": "ana@progresus.co"}],
+             "resumen": {"leidas": 1, "validas": 1, "a_trabajo": 1}}
+        self.assertTrue(any("aviso_id" in e for e in vc.validar("lista-semana", d)))
+
+    def test_destinos_con_ventas_valido(self):
+        self.assertEqual(vc.validar("destinos", DEST_V), [])
+        espacio.validar_destinos(DEST_V)
 
 
 if __name__ == "__main__":

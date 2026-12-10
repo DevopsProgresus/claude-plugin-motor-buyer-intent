@@ -83,6 +83,13 @@ def validar_destinos(d):
             raise DestinosInvalidos(f"destinos.json: la carpeta '{clave}' no tiene id")
         if str(c["id"]).upper().startswith("COMPLETAR"):
             raise DestinosInvalidos(f"destinos.json: la carpeta '{clave}' sigue sin completar")
+    v = d.get("ventas")
+    if v is not None:
+        if not v.get("dominio_interno"):
+            raise DestinosInvalidos("destinos.json: 'ventas' debe declarar 'dominio_interno'")
+        for persona in v.get("equipo", []):
+            if "@" not in str(persona.get("email", "")):
+                raise DestinosInvalidos(f"destinos.json: el rol '{persona.get('rol')}' no tiene un correo valido")
     for p in d["privadas"]:
         if p not in d["carpetas"]:
             raise DestinosInvalidos(f"destinos.json: la carpeta privada '{p}' no existe")

@@ -7,7 +7,8 @@ Pensado para Progresus (progresus.co), pero no lleva ningun cliente adentro: cad
 ## Principios
 - **Todo el estado vive en una unidad compartida de Drive**, no en la conversacion. Si el chat se pierde, la siguiente corrida lee todo desde Drive.
 - **Contratos JSON** con esquema y validador para cada pieza de trabajo.
-- **El plugin no envia mensajes.** Redacta, prepara y propone. Aprueban y envian personas.
+- **El plugin no envia mensajes a la empresa prospecto.** Redacta, prepara y propone; aprueban y envian personas.
+- **Avisos obligatorios a ventas.** En todo punto donde el area comercial interviene o verifica, el plugin envia un aviso directo a la persona responsable y la cuenta espera su respuesta.
 - **HubSpot solo con documentacion oficial verificada** y con aprobacion antes de crear nada.
 - **Sin ningun dato de personas fuera de la carpeta privada.**
 
@@ -36,4 +37,4 @@ python skills/nucleo-buyer-intent/scripts/test_nucleo.py
 ```
 
 ## Estado
-Version 0.1.0, fase 1: lectura y borradores. La creacion de objetos en HubSpot (fase 2) y de secuencias y flujos por API (fase 3) se habilitan despues de probarlas.
+Version 0.2.0, fase 1: lectura y borradores. La creacion de objetos en HubSpot (fase 2) y de secuencias y flujos por API (fase 3) se habilitan despues de probarlas.

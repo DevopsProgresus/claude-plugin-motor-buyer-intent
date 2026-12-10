@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 (2026-12-10)
+- Avisos obligatorios al area comercial: catalogo de 12 puntos de intervencion, contrato `aviso-ventas`, `avisos.py` (destinatario, plazos, recordatorio, escalamiento, manifiesto) y bloque `ventas` en `destinos.json`.
+- El validador exige `aviso_id` en las puertas de ventas del estado de la corrida y en las cuentas con dueño en el CRM que pasan a trabajo.
+- Los avisos internos se envian por defecto, tambien en corridas programadas. Los dirigidos a direcciones externas esperan a Cristian. Nunca se avisa por esta via a personas de la empresa prospecto.
+- 27 pruebas.
+
 ## 0.1.0 (2026-12-10)
 Primera version, fase 1.
 - Siete skills: nucleo, entrada-semanal, ficha-de-cuenta, copy-de-toques, operacion-hubspot-bi, informe-de-ciclo y orquestador.

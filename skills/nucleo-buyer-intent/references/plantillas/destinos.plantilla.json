@@ -1,17 +1,78 @@
 {
   "cliente": "progresus",
   "unidad_compartida_drive": "COMPLETAR nombre real de la unidad compartida",
-  "unidad": {"nombre": "COMPLETAR", "id": "COMPLETAR"},
-  "carpetas": {
-    "00-sistema": {"id": "COMPLETAR", "nombre": "00-sistema"},
-    "01-listas-semana": {"id": "COMPLETAR", "nombre": "01-listas-semana"},
-    "02-fichas": {"id": "COMPLETAR", "nombre": "02-fichas"},
-    "03-toques": {"id": "COMPLETAR", "nombre": "03-toques"},
-    "04-plan-hubspot": {"id": "COMPLETAR", "nombre": "04-plan-hubspot"},
-    "05-informes": {"id": "COMPLETAR", "nombre": "05-informes"},
-    "06-estado": {"id": "COMPLETAR", "nombre": "06-estado"},
-    "07-privado": {"id": "COMPLETAR", "nombre": "07-privado"}
+  "unidad": {
+    "nombre": "COMPLETAR",
+    "id": "COMPLETAR"
   },
-  "privadas": ["07-privado"],
-  "hubspot": {"portal_id": "COMPLETAR", "campana_nombre": "Buyer Intent Progresus"}
+  "carpetas": {
+    "00-sistema": {
+      "id": "COMPLETAR",
+      "nombre": "00-sistema"
+    },
+    "01-listas-semana": {
+      "id": "COMPLETAR",
+      "nombre": "01-listas-semana"
+    },
+    "02-fichas": {
+      "id": "COMPLETAR",
+      "nombre": "02-fichas"
+    },
+    "03-toques": {
+      "id": "COMPLETAR",
+      "nombre": "03-toques"
+    },
+    "04-plan-hubspot": {
+      "id": "COMPLETAR",
+      "nombre": "04-plan-hubspot"
+    },
+    "05-informes": {
+      "id": "COMPLETAR",
+      "nombre": "05-informes"
+    },
+    "06-estado": {
+      "id": "COMPLETAR",
+      "nombre": "06-estado"
+    },
+    "07-privado": {
+      "id": "COMPLETAR",
+      "nombre": "07-privado"
+    }
+  },
+  "privadas": [
+    "07-privado"
+  ],
+  "hubspot": {
+    "portal_id": "COMPLETAR",
+    "campana_nombre": "Buyer Intent Progresus"
+  },
+  "ventas": {
+    "dominio_interno": "progresus.co",
+    "equipo": [
+      {
+        "rol": "coordinador_ventas",
+        "nombre": "COMPLETAR",
+        "email": "completar@progresus.co",
+        "canal": "google_chat"
+      },
+      {
+        "rol": "soporte",
+        "nombre": "COMPLETAR",
+        "email": "completar@progresus.co",
+        "canal": "google_chat"
+      },
+      {
+        "rol": "responsable_enlace_descubrimiento",
+        "nombre": "COMPLETAR",
+        "email": "completar@progresus.co",
+        "canal": "google_chat"
+      },
+      {
+        "rol": "escalamiento",
+        "nombre": "COMPLETAR",
+        "email": "completar@progresus.co",
+        "canal": "google_chat"
+      }
+    ]
+  }
 }

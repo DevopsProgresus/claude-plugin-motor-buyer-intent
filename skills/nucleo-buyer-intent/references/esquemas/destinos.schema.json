@@ -178,6 +178,48 @@
           "type": "string"
         }
       }
+    },
+    "ventas": {
+      "type": "object",
+      "properties": {
+        "dominio_interno": {
+          "type": "string"
+        },
+        "equipo": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "rol": {
+                "type": "string"
+              },
+              "nombre": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string",
+                "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+              },
+              "canal": {
+                "enum": [
+                  "google_chat",
+                  "correo"
+                ]
+              }
+            },
+            "required": [
+              "rol",
+              "email",
+              "canal"
+            ]
+          }
+        }
+      },
+      "required": [
+        "dominio_interno",
+        "equipo"
+      ],
+      "description": "Personas del area comercial a quienes se avisa. Dato interno: vive solo en 00-sistema y no se copia a la bitacora ni a otras carpetas. El correo nunca se adivina."
     }
   },
   "required": [

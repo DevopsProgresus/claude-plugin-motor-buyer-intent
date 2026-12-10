@@ -19,6 +19,11 @@ Toque 1 dia 0 a 2 correo personalizado. Toque 2 dia 3 LinkedIn manual. Toque 3 d
 ## Modo personal (dos señales en 14 dias)
 Un mensaje escrito a mano para ventas o Cristian, con contexto de por que ahora. No entra a secuencia automatica.
 
+## Puntos de intervencion de ventas (aviso obligatorio)
+- Modo personal: aviso al dueño o coordinador para que escriba a mano el mensaje (`modo-personal`).
+- Secuencia lista: aviso al dueño de la cuenta para aprobarla (`aprobar-secuencia`). Sin respuesta registrada, ningun toque pasa de borrador.
+Protocolo: `nucleo-buyer-intent/references/avisos-a-ventas.md`.
+
 ## Reglas de redaccion
 - Habla del tema, nunca de la visita ni de paginas exactas.
 - Un solo llamado a la accion por mensaje.
@@ -31,4 +36,4 @@ Un mensaje escrito a mano para ventas o Cristian, con contexto de por que ahora.
 `toques-<cuenta_id>.json` (contrato `plan-toques`) en `03-toques`, con todos los toques en estado borrador. El validador impide aprobar o enviar mientras la politica no tenga revision legal confirmada.
 
 ## No hace
-No envia nada. No aprueba: aprueban Cristian y el dueño de la cuenta.
+No envia mensajes a la empresa prospecto. No aprueba: aprueban Cristian y el dueño de la cuenta, y para eso se envia el aviso a ventas.

@@ -40,7 +40,8 @@
               "pendiente",
               "en_curso",
               "completado",
-              "bloqueado"
+              "bloqueado",
+              "esperando_ventas"
             ]
           },
           "puerta": {
@@ -49,7 +50,8 @@
               "aprobacion_cristian",
               "aprobacion_dueno_cuenta",
               "validacion_politica",
-              "confirmacion_ventas"
+              "confirmacion_ventas",
+              "aviso_ventas"
             ]
           },
           "aprobado_por": {
@@ -57,6 +59,12 @@
           },
           "nota": {
             "type": "string"
+          },
+          "aviso_id": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [

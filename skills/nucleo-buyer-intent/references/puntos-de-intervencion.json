@@ -1,0 +1,113 @@
+{
+  "descripcion": "Puntos donde ventas interviene o verifica. En cada uno el plugin genera un aviso directo y la corrida espera la respuesta. plazo en dias habiles. al_vencer: escalar avisa a la persona de escalamiento; observacion pasa la cuenta a observacion segun los criterios de salida.",
+  "puntos": [
+    {
+      "id": "lista-lunes",
+      "titulo_completo": "Confirmar la lista de la semana y el cupo de cuentas",
+      "skill": "entrada-semanal",
+      "destinatario_rol": "coordinador_ventas",
+      "plazo_dias_habiles": 1,
+      "al_vencer": "escalar",
+      "espera_respuesta": true
+    },
+    {
+      "id": "via-rapida-48h",
+      "titulo_completo": "Atender dentro de 48 horas una cuenta con puntaje alto",
+      "skill": "entrada-semanal",
+      "destinatario_rol": "dueno_cuenta",
+      "plazo_dias_habiles": 2,
+      "al_vencer": "escalar",
+      "espera_respuesta": true
+    },
+    {
+      "id": "cuenta-con-dueno",
+      "titulo_completo": "Avisar al dueño de la cuenta en el CRM antes de contactarla",
+      "skill": "entrada-semanal",
+      "destinatario_rol": "dueno_cuenta",
+      "plazo_dias_habiles": 5,
+      "al_vencer": "observacion",
+      "espera_respuesta": true
+    },
+    {
+      "id": "lead-atendido",
+      "titulo_completo": "Confirmar con quien envió el enlace de descubrimiento si la cuenta ya está atendida",
+      "skill": "entrada-semanal",
+      "destinatario_rol": "responsable_enlace_descubrimiento",
+      "plazo_dias_habiles": 5,
+      "al_vencer": "observacion",
+      "espera_respuesta": true
+    },
+    {
+      "id": "cliente-usuario",
+      "titulo_completo": "Confirmar con Soporte si la empresa es usuaria del portal",
+      "skill": "entrada-semanal",
+      "destinatario_rol": "soporte",
+      "plazo_dias_habiles": 5,
+      "al_vencer": "observacion",
+      "espera_respuesta": true
+    },
+    {
+      "id": "modo-personal",
+      "titulo_completo": "Escribir a mano el mensaje de una cuenta con señales apiladas",
+      "skill": "copy-de-toques",
+      "destinatario_rol": "dueno_cuenta",
+      "plazo_dias_habiles": 2,
+      "al_vencer": "escalar",
+      "espera_respuesta": true
+    },
+    {
+      "id": "aprobar-secuencia",
+      "titulo_completo": "Aprobar la secuencia de contacto de una cuenta",
+      "skill": "copy-de-toques",
+      "destinatario_rol": "dueno_cuenta",
+      "plazo_dias_habiles": 2,
+      "al_vencer": "escalar",
+      "espera_respuesta": true
+    },
+    {
+      "id": "detener-conversacion",
+      "titulo_completo": "Decidir si se detiene o continúa la conversación con una cuenta que respondió",
+      "skill": "orquestador-buyer-intent",
+      "destinatario_rol": "dueno_cuenta",
+      "plazo_dias_habiles": 2,
+      "al_vencer": "escalar",
+      "espera_respuesta": true
+    },
+    {
+      "id": "entrega-respuesta",
+      "titulo_completo": "Tomar la conversación con una cuenta que respondió o agendó reunión",
+      "skill": "orquestador-buyer-intent",
+      "destinatario_rol": "dueno_cuenta",
+      "plazo_dias_habiles": 2,
+      "al_vencer": "escalar",
+      "espera_respuesta": true
+    },
+    {
+      "id": "baja-o-queja",
+      "titulo_completo": "Revisar una solicitud de no contacto o una queja",
+      "skill": "orquestador-buyer-intent",
+      "destinatario_rol": "coordinador_ventas",
+      "plazo_dias_habiles": 1,
+      "al_vencer": "escalar",
+      "espera_respuesta": true
+    },
+    {
+      "id": "revision-viernes",
+      "titulo_completo": "Revisar con ventas las respuestas y reuniones de la semana",
+      "skill": "informe-de-ciclo",
+      "destinatario_rol": "coordinador_ventas",
+      "plazo_dias_habiles": 1,
+      "al_vencer": "escalar",
+      "espera_respuesta": true
+    },
+    {
+      "id": "cierre-semana-4",
+      "titulo_completo": "Decidir si se sigue o se pausa una cuenta al cierre de la semana 4",
+      "skill": "informe-de-ciclo",
+      "destinatario_rol": "dueno_cuenta",
+      "plazo_dias_habiles": 5,
+      "al_vencer": "observacion",
+      "espera_respuesta": true
+    }
+  ]
+}

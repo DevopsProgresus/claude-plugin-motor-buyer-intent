@@ -25,12 +25,21 @@ Al empezar, busca en `06-estado` una corrida abierta del mismo tipo y pregunta s
 1. Validacion de la politica de contacto por Cristian, con revision legal. Mientras no exista, ningun toque pasa de borrador.
 2. Aprobacion de cada secuencia por Cristian y por el dueño de la cuenta en ventas.
 3. Aprobacion de cualquier objeto nuevo en HubSpot.
-4. Confirmacion de ventas para entregar una cuenta.
+4. Confirmacion de ventas para entregar una cuenta, siempre con aviso enviado.
 En tarea programada no hay quien apruebe: la corrida prepara todo, deja las puertas abiertas y las lista en el paquete de pendientes.
+
+## Avisos a ventas: la corrida siempre avisa y espera
+- Respuesta o reunion agendada de una cuenta: la secuencia se detiene en el momento y se envia el aviso `entrega-respuesta` al dueño para que tome la conversacion.
+- Decidir si se detiene o continua la conversacion con una cuenta: `detener-conversacion`.
+- Solicitud de no contacto o queja: `baja-o-queja` al coordinador, y la persona queda con `no_contactar` de inmediato.
+- Toda puerta de ventas del estado de la corrida lleva `aviso_id`; el validador lo exige.
+- Al empezar, revisa los avisos abiertos de `06-estado`, lee las respuestas, aplica `avisos.estado_plazo` (recordar, escalar, pasar a observacion) y retoma lo que ya tiene respuesta.
+- Envia los avisos `automatico` a personas del dominio interno, tambien en tarea programada. Los externos esperan a Cristian.
+Protocolo completo: `nucleo-buyer-intent/references/avisos-a-ventas.md`.
 
 ## Reglas
 - Es la unica skill que invoca a otras. Las demas no se llaman entre si.
-- Ninguna corrida envia mensajes, modifica Exclusiones ni crea tareas programadas por su cuenta.
+- Ninguna corrida envia mensajes a personas de la empresa prospecto, modifica Exclusiones ni crea tareas programadas por su cuenta. Los avisos al equipo comercial interno si se envian, siempre.
 - Una tarea programada solo se crea cuando Cristian da el horario y la tarea. Para leer Buyer Intent necesita el navegador de la app de escritorio abierto.
 - Si algo bloquea, se informa en el chat y en el paquete de pendientes.
 

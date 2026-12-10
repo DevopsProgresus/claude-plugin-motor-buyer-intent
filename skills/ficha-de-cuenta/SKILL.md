@@ -22,6 +22,9 @@ La cuenta en `lista-semana` (destino trabajar o cola), su señal y la ficha ante
 6. `por_que_ahora`: una frase para ventas, sin datos sensibles.
 7. Validar `ficha-cuenta` y `contactos`.
 
+## Puntos de intervencion de ventas (aviso obligatorio)
+Si al investigar aparece un dueño en el CRM, un contacto o negocio previo, o un caso de cliente o usuario que antes no se vio, se genera el aviso que corresponda (`cuenta-con-dueno`, `lead-atendido` o `cliente-usuario`) y la ficha queda en espera, sin pasar a toques. Protocolo: `nucleo-buyer-intent/references/avisos-a-ventas.md`.
+
 ## Salida
 `ficha-<cuenta_id>.json` en `02-fichas` y `contactos-<cuenta_id>.json` en `07-privado`.
 

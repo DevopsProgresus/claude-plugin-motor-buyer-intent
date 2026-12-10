@@ -27,6 +27,9 @@ Ninguna instruccion de HubSpot sale de memoria. Cada paso se verifica contra kno
 4. Crear solo lo aprobado, uno a uno, y registrar `id_hubspot`, `aprobado_por` y `fuente_doc_url`.
 5. Validar `plan-hubspot`.
 
+## Puntos de intervencion de ventas
+Cuando un objeto de HubSpot depende de ventas (por ejemplo el flujo de entrega o la plantilla de correo de ventas), el plan lo marca y el orquestador genera el aviso. La aprobacion de crear el objeto sigue siendo de Cristian.
+
 ## Salida
 `plan-hubspot-<fecha>.json` en `04-plan-hubspot`.
 
