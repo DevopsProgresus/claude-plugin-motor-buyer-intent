@@ -1,7 +1,7 @@
 {
   "name": "motor-buyer-intent",
   "displayName": "Motor Buyer Intent",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Metodologia de acercamiento comercial a empresas con intencion de compra detectadas por HubSpot Buyer Intent: triaje, puntaje, fichas de cuenta, borradores de toques y plan de objetos de HubSpot. Todo el estado vive en una unidad compartida de Drive, con contratos JSON validados.",
   "author": {
     "name": "Progresus",

@@ -21,11 +21,13 @@ Resuelve la unidad activa de Drive y baja `destinos.json` y el estado que necesi
 3. Para cada prospecto: `python nucleo-buyer-intent/scripts/puntaje.py` con ajuste ICP, paginas, personas, dias desde la visita y señales de 14 dias. Contar las señales con `contar_senales` (modo personal con dos o mas) y anotar confianza de la señal.
 4. Ordenar por puntaje, respetar el cupo de 10 y dejar el resto en cola, sin pasar de 30 dias desde la ultima visita.
 5. Las de puntaje 5 o mas se marcan con via rapida de 48 horas y se avisa de inmediato, sin esperar al lunes.
-6. Llenar `resumen_basico` de cada cuenta (industria, tamano, pais, que miro, por que ahora) solo con datos de la empresa y fuentes publicas, y escribir `lista-semana` validado. El aviso `lista-lunes` incluye ese resumen y pide aprobar, ajustar o pausar cuentas. Registrar leidas, validas y a trabajo.
+6. Llenar `resumen_basico` de cada cuenta (industria, tamano, pais, que miro, por que ahora) solo con datos de la empresa y fuentes publicas. La lista queda en borrador, con el contacto de cada cuenta a trabajo `pendiente`, y no se valida ni se envia todavia.
+7. Pasar las cuentas a trabajo por `resolucion-de-contacto`, que deja un contacto sugerido o el motivo de que no aparecio nadie. Con eso se valida y se escribe `lista-semana`. Registrar leidas, validas y a trabajo.
+8. Generar el aviso `lista-lunes`: lleva el resumen de cada cuenta y su contacto sugerido (nombre, cargo y canales, nunca correo ni telefono) y pide aprobar, ajustar o pausar cuentas.
 
 ## Puntos de intervencion de ventas (aviso obligatorio)
 Cada uno genera un aviso a ventas y deja la cuenta en espera hasta la respuesta:
-- Lista de la semana lista: aviso al coordinador de ventas (`lista-lunes`).
+- Lista de la semana lista, ya con el contacto de cada cuenta: aviso al coordinador de ventas (`lista-lunes`).
 - Cuenta de puntaje 5 o mas: aviso al dueño o al coordinador dentro de 48 horas (`via-rapida-48h`).
 - Cuenta con dueño en el CRM: aviso al dueño antes de contactarla (`cuenta-con-dueno`). Sin `aviso_id` en la lista, el validador no deja pasarla a trabajo.
 - Lead ya atendido o enlace de descubrimiento abierto: aviso a quien envio el enlace (`lead-atendido`).
@@ -36,4 +38,4 @@ Protocolo: `nucleo-buyer-intent/references/avisos-a-ventas.md`.
 `lista-semana-<fecha>.json` en `01-listas-semana`. En el chat: tabla corta con cuenta, tipo, puntaje, modo y destino.
 
 ## No hace
-No investiga a fondo (eso es `ficha-de-cuenta`, solo para cuentas que ventas aprobo), no escribe mensajes y no modifica Exclusiones ni vistas de Buyer Intent.
+No busca personas (eso es `resolucion-de-contacto`), no investiga a fondo (eso es `ficha-de-cuenta`, solo para cuentas que ventas aprobo), no escribe mensajes y no modifica Exclusiones ni vistas de Buyer Intent.

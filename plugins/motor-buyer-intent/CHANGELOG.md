@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0
+- Nueva skill `resolucion-de-contacto`: busca decisores o jefes de area de cada cuenta a trabajo en el CRM por dominio y en fuentes abiertas, deja un contacto sugerido con cargo, canales y fuente, o declara el motivo si no aparece nadie. LinkedIn solo manual: el plugin arma el enlace de busqueda y una persona lo abre.
+- `scripts/contactos.py`: roles objetivo por tamaño y necesidad, enlace de busqueda, texto del contacto sugerido y depuracion de datos de personas.
+- Contrato `contactos` con `resolucion`, `tipo`, canales verificables y `verificacion` (un correo adivinado no se guarda); la lista de la semana lleva el estado del contacto de cada cuenta, sin nombres.
+- El validador exige que toda cuenta a trabajo tenga contacto resuelto o el aviso `contacto-pendiente` (punto 13 del catalogo). Los avisos rechazan correos y telefonos; los nombres viajan solo en el mensaje enviado, no en el aviso guardado en `06-estado`.
+- Piloto con 5 cuentas (solo nombre y fuentes abiertas): 1 candidato con nombre, cargo y fuente, sin canal directo; 0 correos de decisores; 2 empresas no identificables por nombre. Corregido a partir de ahi: estado `candidato_sin_canal`, `dominio_confirmado` obligatorio y rechazo de correos genericos (clientes@, info@).
+- 54 pruebas.
+
 ## 0.4.0
 - Modo personal: lo envia el vendedor desde su cuenta; con persona conocida y telefono, el primer toque es una llamada con guion de apertura.
 - El aviso aclara que el modo de contacto es una recomendacion que ventas puede cambiar.

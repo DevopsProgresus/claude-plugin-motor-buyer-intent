@@ -12,6 +12,11 @@ import sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 ESQUEMAS = os.path.join(AQUI, "..", "references", "esquemas")
+# Buzones de la empresa, no de una persona que decide.
+CORREOS_GENERICOS = {"info", "informacion", "contacto", "clientes", "cliente", "hola", "hello", "ventas", "soporte",
+                     "support", "admin", "servicio", "atencion", "contact", "sales", "comercial", "pqrs", "marketing"}
+# Telefonos tipicos (internacional con indicativo o 3-3-4). No toca fechas como 2026-12-14.
+TELEFONO = re.compile(r"(?:\+\d{1,3}[\s.-]?)?\b\d{3}[\s.-]\d{3}[\s.-]\d{3,4}\b|\b3\d{9}\b")
 TIPOS = {"object": dict, "array": list, "string": str, "boolean": bool, "null": type(None)}
 
 
@@ -96,14 +101,72 @@ def reglas_de_negocio(tipo, d):
                 e.append(f"lista-semana: '{c.get('cuenta_id')}' tiene dueno en el CRM y pasa a trabajo sin aviso_id al dueno")
             if c.get("confianza_senal") == "baja":
                 e.append(f"lista-semana: '{c.get('cuenta_id')}' tiene confianza baja y no puede pasar a trabajo")
+            ct = c.get("contacto") or {}
+            if ct.get("estado") in (None, "pendiente"):
+                e.append(f"lista-semana: '{c.get('cuenta_id')}' pasa a trabajo sin resolver el contacto: debe quedar con_contacto "
+                         "o sin_contacto_localizado")
+            if ct.get("estado") == "con_contacto" and not (ct.get("canales") and ct.get("contactos_ref")):
+                e.append(f"lista-semana: '{c.get('cuenta_id')}' tiene contacto sin canales o sin referencia a la carpeta privada")
+            if ct.get("estado") in ("sin_contacto_localizado", "candidato_sin_canal"):
+                if ct.get("estado") == "sin_contacto_localizado" and not str(ct.get("motivo", "")).strip():
+                    e.append(f"lista-semana: '{c.get('cuenta_id')}' no localizo contacto y no dice por que")
+                if ct.get("estado") == "candidato_sin_canal" and not ct.get("contactos_ref"):
+                    e.append(f"lista-semana: '{c.get('cuenta_id')}' tiene candidato sin canal y no apunta a la carpeta privada")
+                if not ct.get("aviso_id"):
+                    e.append(f"lista-semana: '{c.get('cuenta_id')}' no tiene un contacto con canal y no tiene aviso_id a ventas "
+                             "(contacto-pendiente): el aviso es obligatorio")
     if tipo == "aviso-ventas":
-        if "@" in d.get("mensaje", ""):
-            e.append("aviso-ventas: el mensaje no puede llevar correos ni datos de personas de la empresa prospecto")
+        if "@" in d.get("mensaje", "") or TELEFONO.search(d.get("mensaje", "")):
+            e.append("aviso-ventas: el mensaje no puede llevar correos ni telefonos de personas de la empresa prospecto: "
+                     "solo nombre, cargo, canales y fuente publica")
         if d.get("envio", {}).get("estado") == "enviado" and not d.get("destinatario"):
             e.append("aviso-ventas: figura como enviado sin destinatario")
         r = d.get("respuesta", {})
         if r.get("estado") == "recibida" and not (r.get("decision") and r.get("cuando")):
             e.append("aviso-ventas: una respuesta recibida exige decision y fecha")
+    if tipo == "contactos":
+        res = d.get("resolucion", {})
+        cs = d.get("contactos", [])
+        for i, c in enumerate(cs):
+            quien = c.get("nombre") or f"contacto {i + 1}"
+            canal = set(c.get("canal", []))
+            if c.get("correo") and "correo" not in canal:
+                e.append(f"contactos: '{quien}' tiene correo pero el canal correo no figura")
+            if "correo" in canal and not c.get("correo"):
+                e.append(f"contactos: '{quien}' dice canal correo y no trae el correo")
+            if c.get("telefono") and "llamada" not in canal:
+                e.append(f"contactos: '{quien}' tiene telefono pero el canal llamada no figura")
+            if "llamada" in canal and not c.get("telefono"):
+                e.append(f"contactos: '{quien}' dice canal llamada y no trae el telefono")
+            if "linkedin_manual" in canal and not c.get("perfil_linkedin_url"):
+                e.append(f"contactos: '{quien}' dice canal LinkedIn y no trae el perfil")
+            if c.get("correo") and str(c["correo"]).split("@")[0].lower() in CORREOS_GENERICOS:
+                e.append(f"contactos: '{quien}' trae un correo generico ({c['correo'].split('@')[0]}@): no es un contacto de decision")
+            if (c.get("correo") or c.get("telefono")) and not c.get("verificacion"):
+                e.append(f"contactos: '{quien}' tiene correo o telefono sin verificacion declarada: un dato adivinado no se guarda")
+            if not c.get("fuente_url") and not c.get("perfil_linkedin_url") and c.get("fuente") not in ("hubspot", "crm_dominio", "vendedor"):
+                e.append(f"contactos: '{quien}' no tiene fuente_url ni perfil: sin fuente no entra")
+        utiles = [c for c in cs if c.get("nombre") and not c.get("no_contactar")]
+        if res.get("estado") in ("con_contacto", "candidato_sin_canal"):
+            if not res.get("dominio_confirmado"):
+                e.append("contactos: no se asignan personas a una empresa sin dominio confirmado con Buyer Intent")
+            if not utiles:
+                e.append(f"contactos: la resolucion dice {res.get('estado')} y no hay ningun contacto con nombre y contactable")
+            for c in utiles:
+                if not c.get("tipo"):
+                    e.append(f"contactos: '{c['nombre']}' no dice si es decisor o influenciador")
+            con_canal = [c for c in utiles if c.get("canal")]
+            if res.get("estado") == "con_contacto" and utiles and not con_canal:
+                e.append("contactos: con_contacto exige al menos un canal directo; sin canal la resolucion es candidato_sin_canal")
+            if res.get("estado") == "candidato_sin_canal" and con_canal:
+                e.append("contactos: hay un contacto con canal directo: la resolucion es con_contacto")
+        if res.get("estado") == "sin_contacto_localizado":
+            if utiles:
+                e.append("contactos: la resolucion dice sin_contacto_localizado pero hay contactos utiles")
+            if not str(res.get("motivo", "")).strip():
+                e.append("contactos: sin_contacto_localizado exige el motivo")
+            if len(set(res.get("fuentes_consultadas", []))) < 2:
+                e.append("contactos: antes de declarar que no hay contacto se consultan al menos dos fuentes distintas")
     if tipo == "estado-corrida":
         for p in d.get("pasos", []):
             if p.get("estado") == "esperando_ventas" and not p.get("aviso_id"):

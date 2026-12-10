@@ -6,7 +6,7 @@ description: "Biblioteca unica del plugin motor-buyer-intent. Contiene el protoc
 # Nucleo Buyer Intent
 
 Fuente unica de verdad del plugin. No produce entregables: entrega reglas, contratos, validadores y el protocolo
-de almacenamiento a las otras seis skills.
+de almacenamiento a las otras siete skills.
 
 **Regla maestra.** Ninguna skill define su propia regla de puntaje, su propio esquema ni su propia ruta de Drive.
 Si hace falta una regla nueva, se agrega aqui.
@@ -38,7 +38,7 @@ Detalle del envio, la espera y el plazo en `references/avisos-a-ventas.md`.
 | Resolver la unidad, bajar y subir por Drive | `references/protocolo-unidad-activa.md` |
 | Forma de cada contrato y reglas de negocio | `references/contratos.md` y `references/esquemas/` |
 | Triaje, puntaje, modos de contacto, ciclo | `references/metodologia.md` |
-| Cuidados de datos y politica de contacto | `references/politica-contacto.md` |
+| Cuidados de datos, origen de los contactos y politica de contacto | `references/politica-contacto.md` |
 | Avisos a ventas, plazos y escalamiento | `references/avisos-a-ventas.md` y `references/puntos-de-intervencion.json` |
 | Completar `destinos.json` en una unidad nueva | `references/plantillas/destinos.plantilla.json` |
 
@@ -47,6 +47,7 @@ Detalle del envio, la espera y el plazo en `references/avisos-a-ventas.md`.
 - `scripts/espacio.py`: unidad activa, destinos, aislamiento por cliente, manifiesto de publicacion.
 - `scripts/valida_contrato.py <tipo> <archivo> [--coherencia]`: valida un contrato y sus reglas de negocio.
 - `scripts/avisos.py`: catalogo de puntos de intervencion, aviso a ventas, destinatario, plazos, escalamiento y manifiesto `_avisos.json`.
+- `scripts/contactos.py roles '<tamano>' <necesidad>...`: cargos a buscar en una cuenta, enlace manual de busqueda en LinkedIn, texto del contacto sugerido para el aviso y depuracion de datos de personas.
 - `scripts/puntaje.py '<json>'`: puntaje, clasificacion, modo de contacto y via rapida de 48 horas.
 - `scripts/test_nucleo.py`: pruebas. Correrlas antes de publicar una version.
 

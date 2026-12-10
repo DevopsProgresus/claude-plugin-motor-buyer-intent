@@ -14,14 +14,16 @@ En la organizacion (claude.ai y Cowork): un Owner sincroniza el repositorio desd
 - **El plugin no envia mensajes a la empresa prospecto.** Redacta, prepara y propone; aprueban y envian personas.
 - **Avisos obligatorios a ventas.** En todo punto donde el area comercial interviene o verifica, el plugin envia un aviso directo a la persona responsable y la cuenta espera su respuesta.
 - **HubSpot solo con documentacion oficial verificada** y con aprobacion antes de crear nada.
-- **Sin ningun dato de personas fuera de la carpeta privada.**
+- **Sin ningun dato de personas fuera de la carpeta privada.** Los nombres viajan solo en el aviso de Chat a ventas y se depuran si la cuenta no se aprueba.
+- **LinkedIn solo a mano.** El plugin no consulta ni automatiza LinkedIn; arma enlaces de busqueda que una persona abre.
 
-## Skills (7)
+## Skills (8)
 | Skill | Para que |
 |---|---|
 | `nucleo-buyer-intent` | Biblioteca: protocolo de Drive, esquemas, validador, puntaje, metodologia |
 | `entrada-semanal` | Lee señales, triaje, puntaje, modo de contacto, lista de la semana |
-| `ficha-de-cuenta` | Investiga la cuenta con fuente en cada dato y propone contactos |
+| `resolucion-de-contacto` | Localiza decisores o jefes de area de cada cuenta a trabajo (CRM, fuentes abiertas, LinkedIn manual) o declara por que no aparecio nadie |
+| `ficha-de-cuenta` | Investiga la cuenta con fuente en cada dato y completa los contactos |
 | `copy-de-toques` | Redacta secuencia multicanal o mensaje personal |
 | `operacion-hubspot-bi` | Plan y creacion aprobada de objetos de HubSpot |
 | `informe-de-ciclo` | Revision de viernes, cierre de semana 4, embudo y pendientes |

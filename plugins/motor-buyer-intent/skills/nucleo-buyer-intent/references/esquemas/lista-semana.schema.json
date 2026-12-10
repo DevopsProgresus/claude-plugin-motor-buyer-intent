@@ -142,6 +142,49 @@
               "industria",
               "que_miro"
             ]
+          },
+          "contacto": {
+            "type": "object",
+            "description": "Estado de la resolucion de contacto de la cuenta. Sin nombres ni datos de personas: eso vive en 07-privado y llega a ventas por el aviso.",
+            "properties": {
+              "estado": {
+                "enum": [
+                  "con_contacto",
+                  "candidato_sin_canal",
+                  "sin_contacto_localizado",
+                  "pendiente"
+                ]
+              },
+              "canales": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "correo",
+                    "linkedin_manual",
+                    "llamada"
+                  ]
+                }
+              },
+              "contactos_ref": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "motivo": {
+                "type": "string"
+              },
+              "aviso_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "estado"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [

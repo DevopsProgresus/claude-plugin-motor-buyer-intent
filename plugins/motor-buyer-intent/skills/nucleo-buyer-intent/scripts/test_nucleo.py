@@ -226,5 +226,188 @@ class TestSenales(unittest.TestCase):
         self.assertEqual(puntaje.contar_senales("servicios", True, 3, 2)[0], 4)
 
 
+class TestContactos(unittest.TestCase):
+    def _cont(self, **kw):
+        d = {"cliente": "acme", "cuenta_id": "c-x",
+             "contactos": [{"nombre": "Ana Perez", "cargo": "Gerente de marketing", "tipo": "decisor", "fuente": "publica",
+                            "fuente_url": "https://empresa.com/equipo", "canal": ["linkedin_manual"],
+                            "perfil_linkedin_url": "https://www.linkedin.com/in/ana-perez", "no_contactar": False}],
+             "resolucion": {"estado": "con_contacto", "fuentes_consultadas": ["crm_dominio", "web_publica"], "dominio_confirmado": True}}
+        d.update(kw)
+        return d
+
+    def test_contacto_valido(self):
+        self.assertEqual(vc.validar("contactos", self._cont()), [])
+
+    def test_correo_adivinado_no_se_guarda(self):
+        d = self._cont()
+        d["contactos"][0].update({"correo": "ana@empresa.com", "canal": ["correo", "linkedin_manual"]})
+        self.assertTrue(any("verificacion" in e for e in vc.validar("contactos", d)))
+        d["contactos"][0]["verificacion"] = "publico_en_sitio"
+        self.assertEqual(vc.validar("contactos", d), [])
+
+    def test_canal_sin_dato_falla(self):
+        d = self._cont()
+        d["contactos"][0]["canal"] = ["correo"]
+        self.assertTrue(any("no trae el correo" in e for e in vc.validar("contactos", d)))
+
+    def test_sin_contacto_exige_motivo_y_dos_fuentes(self):
+        d = self._cont(contactos=[], resolucion={"estado": "sin_contacto_localizado", "fuentes_consultadas": ["crm_dominio"], "dominio_confirmado": True})
+        errs = vc.validar("contactos", d)
+        self.assertTrue(any("motivo" in e for e in errs))
+        self.assertTrue(any("dos fuentes" in e for e in errs))
+        d["resolucion"].update({"motivo": "sitio sin pagina de equipo", "fuentes_consultadas": ["crm_dominio", "web_publica"]})
+        self.assertEqual(vc.validar("contactos", d), [])
+
+    def test_con_contacto_sin_nadie_contactable_falla(self):
+        d = self._cont()
+        d["contactos"][0]["no_contactar"] = True
+        self.assertTrue(any("ningun contacto" in e for e in vc.validar("contactos", d)))
+
+    def test_falta_resolucion(self):
+        d = self._cont()
+        del d["resolucion"]
+        self.assertTrue(vc.validar("contactos", d))
+
+    def _lista(self, contacto):
+        c = {"cuenta_id": "c-x", "nombre": "X", "dominio": "x.com", "tipo_visitante": "prospecto",
+             "clasificacion": "trabajar", "destino": "trabajar", "ultima_visita": "2026-12-12", "confianza_senal": "alta"}
+        if contacto is not None:
+            c["contacto"] = contacto
+        return {"cliente": "acme", "semana": "2026-12-14", "generada": "2026-12-14T08:00:00", "cupo_max": 10,
+                "cuentas": [c], "resumen": {"leidas": 1, "validas": 1, "a_trabajo": 1}}
+
+    def test_cuenta_a_trabajo_sin_contacto_resuelto_no_pasa(self):
+        self.assertTrue(any("sin resolver el contacto" in e for e in vc.validar("lista-semana", self._lista(None))))
+        self.assertTrue(any("sin resolver el contacto" in e for e in vc.validar("lista-semana", self._lista({"estado": "pendiente"}))))
+
+    def test_cuenta_con_contacto_pasa_y_sin_contacto_exige_aviso(self):
+        ok = {"estado": "con_contacto", "canales": ["linkedin_manual"], "contactos_ref": "contactos-c-x.json"}
+        self.assertEqual(vc.validar("lista-semana", self._lista(ok)), [])
+        sin = {"estado": "sin_contacto_localizado", "canales": [], "contactos_ref": None, "motivo": "no hay equipo publico"}
+        self.assertTrue(any("aviso_id" in e for e in vc.validar("lista-semana", self._lista(sin))))
+        sin["aviso_id"] = "2026-12-14-contacto-pendiente-c-x"
+        self.assertEqual(vc.validar("lista-semana", self._lista(sin)), [])
+
+    def test_lista_no_admite_nombres_de_personas(self):
+        ok = {"estado": "con_contacto", "canales": ["correo"], "contactos_ref": "c.json", "nombre": "Ana"}
+        self.assertTrue(vc.validar("lista-semana", self._lista(ok)))
+
+    def test_roles_por_tamano_y_necesidad(self):
+        import contactos as ct
+        self.assertEqual(ct.tamano_empresa("11-50 empleados"), "pequena")
+        self.assertEqual(ct.tamano_empresa("201-500 empleados"), "grande")
+        self.assertEqual(ct.tamano_empresa(""), "mediana")
+        r = ct.roles_objetivo("11-50 empleados", ["Tienda Shopify"])
+        self.assertEqual(r["decisores"][0], "Gerente general")
+        self.assertEqual(r["influenciadores"][0], "Jefe de ecommerce")
+
+    def test_enlace_de_busqueda_solo_para_paginas_de_empresa(self):
+        import contactos as ct
+        e = ct.enlace_busqueda_personas("https://www.linkedin.com/company/acme-sas/about/", "Gerente comercial")
+        self.assertEqual(e, "https://www.linkedin.com/company/acme-sas/people/?keywords=Gerente%20comercial")
+        self.assertIsNone(ct.enlace_busqueda_personas("https://www.linkedin.com/in/ana", "Gerente"))
+        self.assertIsNone(ct.enlace_busqueda_personas("https://otra.com/company/acme", "Gerente"))
+
+    def test_texto_de_aviso_sin_correo_ni_telefono(self):
+        import contactos as ct
+        d = self._cont()
+        d["contactos"][0].update({"correo": "ana@empresa.com", "telefono": "300 123 4567",
+                                  "canal": ["correo", "llamada", "linkedin_manual"], "verificacion": "publico_en_sitio"})
+        t = ct.texto_aviso(d)
+        self.assertIn("Ana Perez", t)
+        self.assertIn("Gerente de marketing", t)
+        self.assertNotIn("@", t)
+        self.assertFalse(vc.TELEFONO.search(t))
+        self.assertEqual(ct.estado_para_lista(d, "contactos-c-x.json")["canales"], ["correo", "llamada", "linkedin_manual"])
+
+    def test_texto_sin_contacto_trae_motivo_y_enlace(self):
+        import contactos as ct
+        d = self._cont(contactos=[], resolucion={"estado": "sin_contacto_localizado", "motivo": "sitio sin equipo",
+                       "fuentes_consultadas": ["crm_dominio", "web_publica"], "dominio_confirmado": True,
+                       "busqueda_linkedin_url": "https://www.linkedin.com/company/acme/people/?keywords=Gerente"})
+        t = ct.texto_aviso(d)
+        self.assertIn("sitio sin equipo", t)
+        self.assertIn("linkedin.com/company/acme", t)
+
+    def test_decisor_va_antes_que_influenciador(self):
+        import contactos as ct
+        d = self._cont()
+        d["contactos"].insert(0, {"nombre": "Luis Gomez", "cargo": "Jefe de tecnologia", "tipo": "influenciador",
+                                  "fuente": "publica", "fuente_url": "https://e.com", "canal": ["linkedin_manual"],
+                                  "perfil_linkedin_url": "https://www.linkedin.com/in/luis", "no_contactar": False})
+        self.assertEqual(ct.mejor_candidato(d)["nombre"], "Ana Perez")
+
+    def test_candidato_sin_canal(self):
+        d = self._cont()
+        d["contactos"][0].update({"canal": [], "perfil_linkedin_url": None})
+        del d["contactos"][0]["perfil_linkedin_url"]
+        errs = vc.validar("contactos", d)
+        self.assertTrue(any("sin canal la resolucion es candidato_sin_canal" in e for e in errs))
+        d["resolucion"]["estado"] = "candidato_sin_canal"
+        self.assertEqual(vc.validar("contactos", d), [])
+        d["contactos"][0].update({"canal": ["linkedin_manual"], "perfil_linkedin_url": "https://www.linkedin.com/in/ana"})
+        self.assertTrue(any("es con_contacto" in e for e in vc.validar("contactos", d)))
+
+    def test_candidato_sin_canal_en_la_lista_exige_aviso(self):
+        c = {"estado": "candidato_sin_canal", "canales": [], "contactos_ref": "contactos-c-x.json"}
+        self.assertTrue(any("aviso_id" in e for e in vc.validar("lista-semana", self._lista(c))))
+        c["aviso_id"] = "2026-12-14-contacto-pendiente-c-x"
+        self.assertEqual(vc.validar("lista-semana", self._lista(c)), [])
+
+    def test_texto_de_candidato_sin_canal(self):
+        import contactos as ct
+        d = self._cont()
+        d["contactos"][0].update({"canal": []})
+        del d["contactos"][0]["perfil_linkedin_url"]
+        d["resolucion"]["estado"] = "candidato_sin_canal"
+        t = ct.texto_aviso(d)
+        self.assertIn("Candidato sin canal directo: Ana Perez", t)
+        self.assertEqual(ct.estado_para_lista(d, "c.json")["estado"], "candidato_sin_canal")
+
+    def test_sin_dominio_confirmado_no_se_asignan_personas(self):
+        d = self._cont()
+        d["resolucion"]["dominio_confirmado"] = False
+        self.assertTrue(any("dominio confirmado" in e for e in vc.validar("contactos", d)))
+        del d["resolucion"]["dominio_confirmado"]
+        self.assertTrue(vc.validar("contactos", d))
+
+    def test_correo_generico_no_es_contacto_de_decision(self):
+        d = self._cont()
+        d["contactos"][0].update({"correo": "clientes@empresa.com", "canal": ["correo"], "verificacion": "publico_en_sitio"})
+        self.assertTrue(any("generico" in e for e in vc.validar("contactos", d)))
+
+    def test_con_canal_va_antes_que_decisor_sin_canal(self):
+        import contactos as ct
+        d = self._cont()
+        d["contactos"].insert(0, {"nombre": "Rector R", "cargo": "Rector", "tipo": "decisor", "fuente": "publica",
+                                  "fuente_url": "https://e.com", "canal": [], "no_contactar": False})
+        self.assertEqual(ct.mejor_candidato(d)["nombre"], "Ana Perez")
+
+    def test_depuracion_de_cuentas_no_aprobadas(self):
+        import contactos as ct
+        lista = self._lista({"estado": "con_contacto", "canales": ["correo"], "contactos_ref": "contactos-c-x.json"})
+        self.assertEqual(ct.archivos_a_depurar(lista, set()), ["contactos-c-x.json"])
+        self.assertEqual(ct.archivos_a_depurar(lista, {"c-x"}), [])
+
+    def test_aviso_lleva_el_contacto_solo_en_el_mensaje_enviado(self):
+        import contactos as ct
+        a = avisos.crear_aviso("lista-lunes", DEST_V, hoy=date(2026, 12, 14), cuenta_id="c-x",
+                               contacto_texto=ct.texto_aviso(self._cont()))
+        self.assertNotIn("Ana Perez", a["mensaje"])
+        self.assertIn("Ana Perez", a["_mensaje_envio"])
+        self.assertNotIn("_mensaje_envio", avisos.aviso_para_subir(a))
+        self.assertEqual(vc.validar("aviso-ventas", avisos.aviso_para_subir(a)), [])
+
+    def test_aviso_rechaza_telefono(self):
+        with self.assertRaises(ValueError):
+            avisos.crear_aviso("lista-lunes", DEST_V, resumen="Llamar al 300 123 4567")
+
+    def test_contacto_pendiente_esta_en_el_catalogo(self):
+        p = avisos.punto("contacto-pendiente")
+        self.assertEqual(p["skill"], "resolucion-de-contacto")
+        self.assertEqual(p["al_vencer"], "observacion")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

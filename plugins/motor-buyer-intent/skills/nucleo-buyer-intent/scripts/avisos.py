@@ -15,6 +15,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 CATALOGO = os.path.join(AQUI, "..", "references", "puntos-de-intervencion.json")
 sys.path.insert(0, AQUI)
 import espacio  # noqa: E402
+from valida_contrato import TELEFONO  # noqa: E402
 
 
 def cargar_catalogo():
@@ -69,32 +70,44 @@ def destinatario(punto_id, destinos, dueno_email=None):
 
 
 EXTRA_TEXTO = {
-    "lista-lunes": "El modo de contacto de cada cuenta es una recomendacion y puedes cambiarlo.",
+    "lista-lunes": ("El modo de contacto de cada cuenta es una recomendacion y puedes cambiarlo. Cada cuenta llega con un contacto "
+                    "sugerido (nombre, cargo y canales disponibles) o con el motivo por el que no se localizo a nadie. "
+                    "El correo o el telefono llegan con la ficha, solo de las cuentas que apruebes."),
+    "contacto-pendiente": ("No tengo una persona con un canal directo (correo, telefono o perfil) en esta cuenta. Si conoces a alguien o "
+                           "la localizas en LinkedIn, respondeme con su nombre, cargo y el canal; si no, la cuenta pasa a observacion."),
     "modo-personal": ("El modo personal es una recomendacion y puedes cambiarlo. Si lo mantienes, el mensaje lo envias tu desde "
                       "tu cuenta; te dejo un borrador y, si hay una persona conocida con telefono, un guion de apertura para llamarla."),
 }
 
 
-def crear_aviso(punto_id, destinos, hoy=None, cuenta_id=None, dueno_email=None, resumen="",
-                enlace_ficha=None, programada=False):
-    hoy = hoy or date.today()
-    p = punto(punto_id)
-    dest, nota = destinatario(punto_id, destinos, dueno_email)
-    vence = sumar_dias_habiles(hoy, p["plazo_dias_habiles"])
-    cuenta_txt = f" Cuenta: {cuenta_id}." if cuenta_id else ""
-    extra = EXTRA_TEXTO.get(punto_id, "")
+def _cuerpo(p, cuenta_txt, resumen, extra, enlace_ficha, vence):
     cuerpo = (f"Hola. Necesito tu intervencion en el proceso Buyer Intent: {p['titulo_completo']}.{cuenta_txt} "
               f"{resumen.strip()} {extra} ").replace("  ", " ").rstrip() + " "
     if enlace_ficha:
         cuerpo += f"Detalle: {enlace_ficha} "
     cuerpo += (f"Responde en este mismo mensaje con tu decision (aprobada, ajustes, pausar o continuar) antes del "
                f"{vence.isoformat()}. El proceso de esa cuenta espera tu respuesta.")
-    if "@" in cuerpo:
-        raise ValueError("el aviso no puede llevar correos ni datos de personas de la empresa prospecto")
+    return cuerpo
+
+
+def crear_aviso(punto_id, destinos, hoy=None, cuenta_id=None, dueno_email=None, resumen="",
+                enlace_ficha=None, programada=False, contacto_texto=None):
+    """contacto_texto: frase de `contactos.texto_aviso` con el contacto sugerido. Viaja solo en el mensaje que se envia
+    (`_mensaje_envio`, que ira al manifiesto local). El aviso que se sube a 06-estado no lleva nombres de personas."""
+    hoy = hoy or date.today()
+    p = punto(punto_id)
+    dest, nota = destinatario(punto_id, destinos, dueno_email)
+    vence = sumar_dias_habiles(hoy, p["plazo_dias_habiles"])
+    cuenta_txt = f" Cuenta: {cuenta_id}." if cuenta_id else ""
+    extra = EXTRA_TEXTO.get(punto_id, "")
+    cuerpo = _cuerpo(p, cuenta_txt, resumen, extra, enlace_ficha, vence)
+    cuerpo_envio = _cuerpo(p, cuenta_txt, f"{resumen.strip()} {contacto_texto or ''}", extra, enlace_ficha, vence)
+    if "@" in cuerpo_envio or TELEFONO.search(cuerpo_envio):
+        raise ValueError("el aviso no puede llevar correos ni telefonos de personas de la empresa prospecto")
     interno = bool(dest) and es_interno(dest["email"], destinos)
     estado = "pendiente" if dest else "sin_contacto"
     ahora = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    return {
+    aviso = {
         "cliente": espacio.cliente_id(),
         "aviso_id": f"{hoy.isoformat()}-{punto_id}-{cuenta_id or 'general'}",
         "punto": punto_id, "titulo_completo": p["titulo_completo"], "cuenta_id": cuenta_id,
@@ -106,6 +119,14 @@ def crear_aviso(punto_id, destinos, hoy=None, cuenta_id=None, dueno_email=None, 
         "escalamiento": {"estado": "no_aplica", "a_quien": None},
         "_nota_destinatario": nota,
     }
+    if contacto_texto:
+        aviso["_mensaje_envio"] = cuerpo_envio
+    return aviso
+
+
+def aviso_para_subir(aviso):
+    """Lo que se guarda en 06-estado: sin campos internos y sin la frase del contacto sugerido."""
+    return {k: v for k, v in aviso.items() if not k.startswith("_")}
 
 
 def registrar_respuesta(aviso, decision, texto, cuando=None):
@@ -139,9 +160,14 @@ def estado_plazo(aviso, hoy=None, destinos=None):
 
 
 def escribir_manifiesto_avisos(avisos):
-    """_avisos.json: lo que la sesion envia. Los avisos 'con_aprobacion' esperan el visto bueno de Cristian."""
+    """_avisos.json: lo que la sesion envia, local y sin subir a Drive. Los avisos 'con_aprobacion' esperan el visto bueno de Cristian."""
     ruta = os.path.join(espacio.base_cliente(), "_avisos.json")
-    limpio = [{k: v for k, v in a.items() if not k.startswith("_")} for a in avisos]
+    limpio = []
+    for a in avisos:
+        x = aviso_para_subir(a)
+        if a.get("_mensaje_envio"):
+            x["mensaje"] = a["_mensaje_envio"]  # el manifiesto es local: lleva el contacto sugerido y no se sube
+        limpio.append(x)
     with open(ruta, "w", encoding="utf-8") as f:
         json.dump({"cliente": espacio.cliente_id(), "avisos": limpio}, f, ensure_ascii=False, indent=2)
     return ruta

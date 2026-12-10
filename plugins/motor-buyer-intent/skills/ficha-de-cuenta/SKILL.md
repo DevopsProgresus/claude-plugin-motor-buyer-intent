@@ -18,7 +18,7 @@ Solo cuentas que ventas aprobo en la respuesta al aviso de la lista de la semana
 2. Señal: paginas vistas, visitantes, fechas. Todo lo que sigue se acota a lo que la empresa miro.
 3. Investigacion: que vende y a quien, presencia digital, noticias que expliquen por que ahora. Cada dato en `hechos` con su URL. Sin fuente no entra.
 4. Cruce con el portafolio (sitio en HubSpot CMS, WordPress, Shopify o WooCommerce, SEO y growth, Progresus Apps): de 1 a 3 necesidades. Sin pagina visitada que la respalde, la necesidad es `hipotesis_debil`.
-5. Contactos: de 2 a 3 cargos distintos, de HubSpot o de fuentes publicas. Van a `contactos` en `07-privado`, con `no_contactar` falso o verdadero.
+5. Contactos: parte del `contactos-<cuenta_id>.json` que dejo `resolucion-de-contacto` y lo completa hasta 2 o 3 cargos distintos, de HubSpot o de fuentes publicas, con su `tipo` (decisor o influenciador) y su fuente. Va a `07-privado`, con `no_contactar` falso o verdadero. Si la cuenta no tiene ese archivo, se corre antes `resolucion-de-contacto`.
 6. `por_que_ahora`: una frase para ventas, sin datos sensibles.
 7. Validar `ficha-cuenta` y `contactos`.
 

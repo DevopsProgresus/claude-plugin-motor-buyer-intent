@@ -11,6 +11,15 @@
       "espera_respuesta": true
     },
     {
+      "id": "contacto-pendiente",
+      "titulo_completo": "Localizar a mano una persona de contacto en una cuenta donde no apareció nadie",
+      "skill": "resolucion-de-contacto",
+      "destinatario_rol": "dueno_cuenta",
+      "plazo_dias_habiles": 2,
+      "al_vencer": "observacion",
+      "espera_respuesta": true
+    },
+    {
       "id": "via-rapida-48h",
       "titulo_completo": "Atender dentro de 48 horas una cuenta con puntaje alto",
       "skill": "entrada-semanal",

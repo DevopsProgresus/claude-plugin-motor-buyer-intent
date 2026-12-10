@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "contactos",
-  "description": "Datos de personas. Solo en la carpeta privada, nunca se publican ni se copian a la bitacora. Quien pidio no ser contactado queda con no_contactar verdadero.",
+  "description": "Datos de personas de una cuenta. Solo en la carpeta privada, nunca se publican ni se copian a la bitacora. Quien pidio no ser contactado queda con no_contactar verdadero. Incluye como se resolvio el contacto: que fuentes se consultaron y, si no aparecio nadie, el motivo. El correo y el telefono solo se guardan si vienen de una fuente verificable: nunca se adivinan.",
   "type": "object",
   "properties": {
     "cliente": {
@@ -27,8 +27,12 @@
           "fuente": {
             "enum": [
               "hubspot",
-              "publica"
-            ]
+              "crm_dominio",
+              "publica",
+              "agente_hubspot",
+              "vendedor"
+            ],
+            "description": "hubspot: contacto ya asociado a la empresa. crm_dominio: contacto del CRM con correo de ese dominio sin asociar. publica: sitio de la empresa, prensa u otra fuente abierta. agente_hubspot: propuesto por el agente de prospeccion. vendedor: lo localizo ventas a mano."
           },
           "fuente_url": {
             "type": "string"
@@ -45,6 +49,36 @@
           },
           "no_contactar": {
             "type": "boolean"
+          },
+          "tipo": {
+            "enum": [
+              "decisor",
+              "influenciador"
+            ],
+            "description": "decisor: gerente general, dueño o director con poder de contratar. influenciador: jefe de area que recomienda o usa el servicio."
+          },
+          "perfil_linkedin_url": {
+            "type": "string",
+            "pattern": "^https://([a-z]{2,3}\\.)?linkedin\\.com/"
+          },
+          "correo": {
+            "type": "string",
+            "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+          },
+          "telefono": {
+            "type": "string"
+          },
+          "verificacion": {
+            "enum": [
+              "verificado_por_proveedor",
+              "publico_en_sitio",
+              "ingresado_por_vendedor"
+            ],
+            "description": "Como se sabe que el correo o el telefono es real. No existe la opcion 'sin verificar': un dato adivinado no se guarda."
+          },
+          "encontrado": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
           }
         },
         "required": [
@@ -53,11 +87,60 @@
           "no_contactar"
         ]
       }
+    },
+    "resolucion": {
+      "type": "object",
+      "description": "Como termino la busqueda de contacto de esta cuenta.",
+      "properties": {
+        "estado": {
+          "enum": [
+            "con_contacto",
+            "candidato_sin_canal",
+            "sin_contacto_localizado"
+          ],
+          "description": "con_contacto: hay una persona con al menos un canal directo. candidato_sin_canal: hay persona con nombre, cargo y fuente, pero ningun correo, telefono ni perfil verificables. sin_contacto_localizado: no aparecio nadie."
+        },
+        "motivo": {
+          "type": "string",
+          "description": "Obligatorio si no se localizo a nadie."
+        },
+        "fuentes_consultadas": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "crm_dominio",
+              "web_publica",
+              "agente_hubspot",
+              "linkedin_manual"
+            ]
+          }
+        },
+        "roles_objetivo": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "busqueda_linkedin_url": {
+          "type": "string",
+          "pattern": "^https://([a-z]{2,3}\\.)?linkedin\\.com/company/"
+        },
+        "dominio_confirmado": {
+          "type": "boolean",
+          "description": "El dominio de la empresa se confirmo con Buyer Intent. Sin dominio confirmado no se le asignan personas a una empresa."
+        }
+      },
+      "required": [
+        "estado",
+        "fuentes_consultadas",
+        "dominio_confirmado"
+      ]
     }
   },
   "required": [
     "cliente",
     "cuenta_id",
-    "contactos"
+    "contactos",
+    "resolucion"
   ]
 }
